@@ -11,10 +11,6 @@ export default function Footer() {
             <a href="tel:+917603070744">+91 760 307 0744</a>
             <a href="mailto:accounts@yes-sir.in">accounts@yes-sir.in</a>
           </div>
-          <div><h3>Experience</h3><a href="#experiences">Massage</a><a href="#yesroom">YesRoom</a><a href="#booking">How it works</a></div>
-          <div><h3>Company</h3><a href="https://yes-sir.in/about-us">About us</a><a href="https://yes-sir.in/contact-us">Contact</a><a href="https://yes-sir.in/">Official website</a></div>
-          <div><h3>Legal</h3><a href="https://yes-sir.in/privacy-policy">Privacy policy</a><a href="https://yes-sir.in/terms-of-service">Terms of service</a><a href="https://yes-sir.in/cancellation-refund">Cancellation & refund</a></div>
-          <div><h3>Download</h3><a href={APP_LINK} target="_blank" rel="noreferrer">Google Play</a><a href={IOS_APP_LINK} target="_blank" rel="noreferrer">App Store</a><a href={WHATSAPP_LINK} target="_blank" rel="noreferrer">WhatsApp support</a></div>
         </div>
         <div className="city-footer"><strong>Available cities</strong><p>{cities.map(([name]) => name).join(' · ')}</p></div>
         <div className="footer-bottom"><span>© 2026 YES-SIR. All rights reserved.</span><span>Male-to-male wellness, exclusively for men.</span></div>

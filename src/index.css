@@ -38,6 +38,16 @@
   --overlay-medium: rgba(9, 9, 9, 0.42);
   --overlay-strong: rgba(9, 9, 9, 0.72);
   --glow-gold: rgba(242, 194, 48, 0.08);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 600ms;
+  --shadow-popover: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --shadow-badge: 0 16px 38px rgba(0, 0, 0, 0.35);
+  --shadow-nav: 0 18px 38px rgba(0, 0, 0, 0.4);
+  --header-h: 72px;
+  --header-bg-scrolled: rgba(9, 9, 9, 0.82);
 
   /* Typography families */
   --font-display: "Lexend", "Arial", sans-serif;
