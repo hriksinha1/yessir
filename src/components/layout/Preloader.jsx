@@ -14,6 +14,7 @@ export default function Preloader() {
     }
     if (window.location.hash) {
       useMotionStore.getState().setPreloaderDone(true)
+      if (ref.current) ref.current.style.display = 'none'
       return
     }
 
@@ -25,12 +26,15 @@ export default function Preloader() {
     }
     if (seen) {
       useMotionStore.getState().setPreloaderDone(true)
+      if (ref.current) ref.current.style.display = 'none'
       return
     }
 
-    try {
-      sessionStorage.setItem('yessir-preloader-seen', 'true')
-    } catch {}
+    const markSeen = () => {
+      try {
+        sessionStorage.setItem('yessir-preloader-seen', 'true')
+      } catch {}
+    }
 
     const lenis = useMotionStore.getState().lenis
     lenis?.stop()
@@ -39,6 +43,7 @@ export default function Preloader() {
     const timeline = gsap.timeline({
       defaults: { ease: 'expo.out' },
       onComplete: () => {
+        markSeen()
         lenis?.start()
         useMotionStore.getState().setPreloaderDone(true)
       },
@@ -53,17 +58,21 @@ export default function Preloader() {
     const failsafe = window.setTimeout(() => {
       timeline.kill()
       if (ref.current) ref.current.style.display = 'none'
+      markSeen()
       lenis?.start()
       useMotionStore.getState().setPreloaderDone(true)
     }, 2500)
 
-    return () => window.clearTimeout(failsafe)
+    return () => {
+      window.clearTimeout(failsafe)
+      timeline.kill()
+    }
   }, { scope: ref, dependencies: [reducedMotion] })
 
   if (reducedMotion) return null
 
   return (
-    <div className="preloader" ref={ref} aria-hidden="true" inert="">
+    <div className="preloader" ref={ref} aria-hidden="true" inert={true}>
       <span className="preloader-mark">Y</span>
       <span className="preloader-word-wrap"><span className="preloader-word">YES-SIR</span></span>
     </div>
