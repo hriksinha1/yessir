@@ -117,3 +117,16 @@ Fourteen reduced-motion baseline screenshots are stored in `qa/baseline/`.
 - Verified Mumbai selection, ₹1,599/hr price output and live-region markup.
 - Verified FAQ open, close and hidden-height cleanup.
 - Verified 14 responsive viewports with no overflow or broken images.
+
+## Phase 8
+
+- Added live reduced-motion switching and native-scroll cleanup.
+- Added Lenis visibility ticker pause/resume and resize refresh handling.
+- Added low-end-device motion class fallback.
+- Added 14-viewport browser smoke automation and contrast verification.
+- Fixed count-up ARIA roles and brand-link label behavior.
+- Fixed mobile experience-card image aspect ratios.
+- Added a valid `public/robots.txt`.
+- Verified production browser smoke, 14 viewports and interaction states.
+- Final production Lighthouse: Performance 100, Accessibility 100, Best Practices 100, SEO 100.
+- Final Lighthouse LCP 0.4s, CLS 0.003, TBT 0ms.
