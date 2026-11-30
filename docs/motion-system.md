@@ -50,3 +50,16 @@ Fourteen reduced-motion baseline screenshots are stored in `qa/baseline/`.
 - Added reusable `Reveal` and `SplitHeading` primitives.
 - Reduced motion was verified as native scroll; normal motion was verified with `motion-ok`.
 - Foundation smoke tests found no console errors, broken images or horizontal overflow.
+
+## Phase 3
+
+- Added a Sharp image optimization pipeline at `scripts/optimize-images.mjs`.
+- Preserved all original PNG source imagery.
+- Generated AVIF and WebP derivatives at 480, 768 and 1152px, capped at source width.
+- Portrait and massage-08 assets use the 480px derivative only.
+- Replaced raw hero and section images with a responsive `picture` primitive.
+- Added hero AVIF preload with responsive source sizes.
+- Replaced the duplicate final-CTA massage-10 usage with massage-08.
+- Verified desktop and mobile renders at 1440×900 and 390×844.
+- Lighthouse Phase 3: Performance 100, Accessibility 100, Best Practices 96, SEO 92.
+- Lighthouse LCP 0.8s, CLS 0.041, TBT 0ms.
