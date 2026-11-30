@@ -10,12 +10,14 @@ import Preloader from './components/layout/Preloader.jsx'
 import Picture from './components/ui/Picture.jsx'
 import CountUp from './components/ui/CountUp.jsx'
 import { APP_LINK, WHATSAPP_LINK, cities, reviews, faqs } from './content/data.js'
-import { gsap, SplitText, useGSAP } from './motion/gsap.js'
+import { gsap, SplitText, Flip, ScrollTrigger, useGSAP } from './motion/gsap.js'
 import { DUR, DIST, STAGGER, TRIGGER } from './motion/tokens.js'
 import useReducedMotion from './hooks/useReducedMotion.js'
 import useFinePointer from './hooks/useFinePointer.js'
 import useFontsReady from './hooks/useFontsReady.js'
 import { useMotionStore } from './store/useMotionStore.js'
+import { useBookingStore } from './store/useBookingStore.js'
+import Magnetic from './components/ui/Magnetic.jsx'
 import './App.css'
 
 function Hero() {
@@ -101,7 +103,7 @@ function Hero() {
           <h1 aria-label="Elite Pampering for Men, by Men.">Elite Pampering<br />for Men, by Men.</h1>
           <p className="hero-description">Book verified male therapists for a private massage experience, right at your doorstep.</p>
           <div className="hero-actions">
-            <a className="primary-button" href={APP_LINK} target="_blank" rel="noreferrer">Book a massage <ArrowRight size={16} /></a>
+            <Magnetic><a className="primary-button" href={APP_LINK} target="_blank" rel="noreferrer">Book a massage <ArrowRight size={16} /></a></Magnetic>
             <a className="text-button" href="#experiences">Explore experiences <ArrowRight size={16} /></a>
           </div>
           <div className="hero-trust">
@@ -344,15 +346,81 @@ function TherapistShowcase() {
 }
 
 function CityAvailability() {
-  const [city, setCity] = useState('Kolkata')
+  const city = useBookingStore((state) => state.selectedCity)
+  const setCity = useBookingStore((state) => state.setCity)
+  const reducedMotion = useReducedMotion()
+  const selectorRef = useRef(null)
+  const priceRef = useRef(null)
+  const cityNameRef = useRef(null)
+  const priceValueRef = useRef(null)
   const selected = cities.find(([name]) => name === city) || cities[0]
+
+  useGSAP(() => {
+    if (!priceRef.current || reducedMotion) return
+    gsap.killTweensOf([cityNameRef.current, priceValueRef.current])
+    gsap.fromTo(
+      cityNameRef.current,
+      { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' },
+    )
+    gsap.fromTo(
+      priceValueRef.current,
+      { yPercent: 100, opacity: 0 },
+      { yPercent: 0, opacity: 1, duration: 0.45, ease: 'expo.out' },
+    )
+  }, { scope: priceRef, dependencies: [city, reducedMotion] })
+
+  const selectCity = (name) => {
+    if (name === city) return
+    const selector = selectorRef.current
+    const next = [...(selector?.querySelectorAll('button') || [])].find((button) => button.textContent.trim() === name)
+    const indicator = selector?.querySelector('.city-selector-indicator')
+    if (next && indicator && !reducedMotion) {
+      const state = Flip.getState(indicator)
+      setCity(name)
+      requestAnimationFrame(() => {
+        const selectorBounds = selector.getBoundingClientRect()
+        const nextBounds = next.getBoundingClientRect()
+        gsap.set(indicator, {
+          left: nextBounds.left - selectorBounds.left,
+          top: nextBounds.top - selectorBounds.top,
+          width: nextBounds.width,
+          height: nextBounds.height,
+        })
+        Flip.from(state, { duration: 0.5, ease: 'expo.out', scale: true })
+      })
+    } else {
+      setCity(name)
+    }
+  }
+
+  useGSAP(() => {
+    const selector = selectorRef.current
+    const indicator = selector?.querySelector('.city-selector-indicator')
+    const active = selector?.querySelector('.active')
+    if (!selector || !indicator || !active) return
+    const selectorBounds = selector.getBoundingClientRect()
+    const activeBounds = active.getBoundingClientRect()
+    gsap.set(indicator, {
+      left: activeBounds.left - selectorBounds.left,
+      top: activeBounds.top - selectorBounds.top,
+      width: activeBounds.width,
+      height: activeBounds.height,
+    })
+  }, { scope: selectorRef, dependencies: [city] })
+
   return (
     <section className="locations" id="locations">
       <div className="container">
         <div className="section-heading split-heading"><div><p className="eyebrow">Cities & pricing</p><h2>Find your city.</h2></div><p>Starting rates help you plan. Confirm the final price in the app for your exact location, therapist and slot.</p></div>
         <div className="city-layout">
-          <div className="city-selector" aria-label="Choose a city">{cities.map(([name]) => <button type="button" key={name} className={city === name ? 'active' : ''} onClick={() => setCity(name)} aria-pressed={city === name}>{name}</button>)}</div>
-          <article className="price-card" aria-live="polite"><MapPin /><p>{selected[0]}</p><span>Starting from</span><strong>{selected[1]}<small>/hr</small></strong><small>+ GST · doorstep male massage</small><a href={selected[2]} target="_blank" rel="noreferrer">View city booking <ArrowRight size={15} /></a></article>
+          <div className="city-selector" ref={selectorRef} aria-label="Choose a city">
+            {cities.map(([name]) => (
+              <button type="button" key={name} className={city === name ? 'active' : ''} onClick={() => selectCity(name)} aria-pressed={city === name}>{name}</button>
+            ))}
+            <span className="city-selector-indicator" aria-hidden="true" />
+          </div>
+          <article className="price-card" ref={priceRef} aria-live="polite"><MapPin /><p ref={cityNameRef}>{selected[0]}</p><span>Starting from</span><strong ref={priceValueRef}>{selected[1]}<small>/hr</small></strong><small>+ GST · doorstep male massage</small><a href={selected[2]} target="_blank" rel="noreferrer">View city booking <ArrowRight size={15} /></a></article>
         </div>
       </div>
     </section>
@@ -434,14 +502,80 @@ function TrustStandards() {
 
 function FAQ() {
   const [open, setOpen] = useState(0)
+  const ref = useRef(null)
+  const reducedMotion = useReducedMotion()
+
+  const toggleFaq = (index) => {
+    if (index === open) {
+      const answer = ref.current?.querySelector(`#faq-answer-${index}`)
+      if (!answer) return
+      if (reducedMotion) {
+        answer.hidden = true
+        setOpen(-1)
+        return
+      }
+      gsap.killTweensOf(answer)
+      gsap.to(answer, {
+        height: 0,
+        opacity: 0,
+        duration: 0.35,
+        ease: 'power3.out',
+        onComplete: () => {
+          answer.hidden = true
+          setOpen(-1)
+          requestAnimationFrame(() => ScrollTrigger.refresh())
+        },
+      })
+      return
+    }
+
+    if (open >= 0) {
+      const oldAnswer = ref.current?.querySelector(`#faq-answer-${open}`)
+      if (oldAnswer) {
+        gsap.killTweensOf(oldAnswer)
+        gsap.to(oldAnswer, {
+          height: 0,
+          opacity: 0,
+          duration: 0.25,
+          ease: 'power3.out',
+          onComplete: () => {
+            oldAnswer.hidden = true
+          },
+        })
+      }
+    }
+
+    const answer = ref.current?.querySelector(`#faq-answer-${index}`)
+    if (!answer) {
+      setOpen(index)
+      return
+    }
+    if (reducedMotion) {
+      answer.hidden = false
+      setOpen(index)
+      return
+    }
+    gsap.killTweensOf(answer)
+    answer.hidden = false
+    gsap.set(answer, { height: 0, opacity: 0 })
+    gsap.to(answer, {
+      height: 'auto',
+      opacity: 1,
+      duration: 0.45,
+      ease: 'power3.out',
+      onComplete: () => requestAnimationFrame(() => ScrollTrigger.refresh()),
+    })
+    setOpen(index)
+  }
+
   return (
-    <section className="faq" id="faq">
+    <section className="faq" id="faq" ref={ref}>
       <div className="container faq-container">
         <div className="section-heading centered"><p className="eyebrow">Questions</p><h2>Before your session</h2></div>
         <div className="faq-list">
           {faqs.map(([question, answer], index) => (
             <article className={`faq-item ${open === index ? 'open' : ''}`} key={question}>
-              <h3><button type="button" aria-expanded={open === index} aria-controls={`faq-answer-${index}`} onClick={() => setOpen(open === index ? -1 : index)}><span>{question}</span><ChevronDown /></button></h3>
+              <h3><button type="button" aria-expanded={open === index} aria-controls={`faq-answer-${index}`} onClick={() => toggleFaq(index)}><span>{question}</span><ChevronDown /></button></h3>
               <div className="faq-answer" id={`faq-answer-${index}`} hidden={open !== index}><p>{answer}</p></div>
             </article>
           ))}
