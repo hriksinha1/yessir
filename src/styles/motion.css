@@ -49,4 +49,9 @@
   .scroll-progress {
     display: none;
   }
+
+  .low-end-motion [data-reveal],
+  .low-end-motion [data-split-heading] {
+    filter: none;
+  }
 }

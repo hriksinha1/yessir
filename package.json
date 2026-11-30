@@ -11,7 +11,8 @@
     "qa:shots": "node scripts/qa-screenshots.mjs",
     "qa:shots:motion": "node scripts/qa-screenshots.mjs --motion",
     "qa:diff": "node scripts/qa-diff.mjs",
-    "optimize:images": "node scripts/optimize-images.mjs"
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "qa:contrast": "node scripts/contrast-check.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

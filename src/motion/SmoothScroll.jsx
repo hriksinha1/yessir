@@ -22,6 +22,18 @@ export default function SmoothScroll({ children }) {
 
     const updateScroll = () => ScrollTrigger.update()
     const raf = (time) => lenis.raf(time * 1000)
+    const lowEnd = navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4
+    if (lowEnd) {
+      document.documentElement.classList.add('low-end-motion')
+    } else {
+      document.documentElement.classList.remove('low-end-motion')
+    }
+
+    const handleVisibility = () => {
+      if (document.hidden) gsap.ticker.sleep()
+      else gsap.ticker.wake()
+    }
+    document.addEventListener('visibilitychange', handleVisibility)
 
     lenis.on('scroll', updateScroll)
     gsap.ticker.lagSmoothing(0)
@@ -34,6 +46,8 @@ export default function SmoothScroll({ children }) {
     document.documentElement.dataset.motionReady = 'true'
 
     return () => {
+      document.removeEventListener('visibilitychange', handleVisibility)
+      gsap.ticker.wake()
       gsap.ticker.remove(raf)
       lenis.off('scroll', updateScroll)
       lenis.destroy()
