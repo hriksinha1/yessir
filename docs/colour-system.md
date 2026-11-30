@@ -606,3 +606,7 @@ When the palette needs to change, update the canonical tokens and this document 
 The source of truth is the semantic token layer. Individual components should consume those tokens.
 
 **Design principle:** YES-SIR should feel warm, private and premium—not neon, gaming-inspired or aggressively metallic. The deep-yellow accent is a focused brand signal against a quiet black and charcoal foundation.
+
+## 17. Measured accessibility exception
+
+`#77736B` has measured contrast of 3.90:1 on `#141414` and 3.61:1 on `#1C1C1C`, so it does not meet WCAG AA for readable text. Do not use `--color-text-muted` for normal, metadata or instructional text. Use `--color-text-secondary` (`#A6A29A`) for testimonial sources and any text users need to read.
