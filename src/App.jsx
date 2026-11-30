@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight, ChevronDown, Menu, X, ShieldCheck, LockKeyhole, Clock3,
-  UserRoundCheck, MapPin, Star, MessageCircle, CalendarCheck, Smartphone,
+  UserRoundCheck, MapPin, MessageCircle, CalendarCheck, Smartphone,
   BadgeCheck, HeartHandshake, Building2, House,
 } from 'lucide-react'
 import './App.css'
