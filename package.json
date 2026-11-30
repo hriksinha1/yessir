@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "qa:shots": "node scripts/qa-screenshots.mjs",
+    "qa:shots:motion": "node scripts/qa-screenshots.mjs --motion"
   },
   "dependencies": {
     "lucide-react": "^1.84.0",
