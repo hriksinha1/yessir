@@ -13,4 +13,15 @@ Phase 0 establishes reduced-motion screenshots before motion implementation.
 
 ## Baseline metrics
 
-Lighthouse baseline to be recorded after server startup.
+Lighthouse mobile baseline:
+
+- Performance: 100
+- Accessibility: 100
+- Best Practices: 100
+- SEO: 92
+- Largest Contentful Paint: 0.5 s
+- Cumulative Layout Shift: 0
+- Total Blocking Time: 0 ms
+- First Contentful Paint: 0.5 s
+
+Fourteen reduced-motion baseline screenshots are stored in `qa/baseline/`.
