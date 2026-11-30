@@ -11,6 +11,17 @@ Phase 0 establishes reduced-motion screenshots before motion implementation.
 - Purposeful state feedback for navigation, pricing and FAQs.
 - No loops, marquees, custom cursors or heavy WebGL.
 
+## Phase 1
+
+- Extracted shared content data into `src/content/data.js`.
+- Added `Picture` with explicit intrinsic dimensions and eager/lazy loading behavior.
+- Extracted Header and Footer into `src/components/layout/`.
+- Kept section markup and component-scoped CSS contracts unchanged.
+- Preserved ten massage image paths and verified booking content.
+- Added the motion shadow and easing tokens in `src/index.css`.
+- Replaced testimonial star text with an accessible five-star image label.
+- Replaced the therapist alt mismatch with a visible-content description.
+
 ## Baseline metrics
 
 Lighthouse mobile baseline:
