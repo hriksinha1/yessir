@@ -78,3 +78,17 @@ Fourteen reduced-motion baseline screenshots are stored in `qa/baseline/`.
 - Verified preloader replay: first load completes and later loads remain hidden.
 - Verified mobile drawer entry and Escape focus return.
 - Verified no console errors, horizontal overflow or broken images at 14 viewports.
+
+## Phase 5
+
+- Added a one-pass GSAP hero master timeline behind the preloader completion state.
+- Added fonts-ready SplitText masked line reveals for the hero H1.
+- Added hero eyebrow, description, CTA and trust-item staggered entrances.
+- Added the hero media clip-path curtain, inner image scale and badge pop.
+- Added restrained hero scroll scrubbing and fine-pointer media movement.
+- Added slow CSS availability-dot pulse and static warm hero glow with bounded drift.
+- Added a count-up primitive with exact final-state reserves.
+- Wired exact trust values: `1,50,000+`, `300+`, `10` and `8 AM–11 PM`.
+- Verified exact counts and H1 accessible names in reduced and normal motion modes.
+- Verified 14 viewports with no overflow or broken images.
+- `npm run lint` and `npm run build` passed.
