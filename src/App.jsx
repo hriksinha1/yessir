@@ -622,7 +622,7 @@ function FinalCTA() {
     <section className="final-cta" ref={ref}>
       <div className="container final-grid">
         <Picture src="/assets/massage/massage-08.png" alt="A smiling client relaxing during a professional massage session" width={644} height={408} sizes="(max-width: 600px) calc(100vw - 40px), 48vw" />
-        <div className="final-copy"><p className="eyebrow">Your next reset</p><h2>Choose your therapist.<br />Set your time. Relax.</h2><p>Select a location, browse verified male therapists and schedule a private session between 8 AM and 11 PM.</p><div className="final-actions"><a className="primary-button" href={APP_LINK} target="_blank" rel="noreferrer">Book a massage <ArrowRight size={16} /></a><a className="whatsapp-button" href={WHATSAPP_LINK} target="_blank" rel="noreferrer"><MessageCircle />Chat on WhatsApp</a></div></div>
+        <div className="final-copy"><p className="eyebrow">Your next reset</p><h2>Choose your therapist.<br />Set your time. Relax.</h2><p>Select a location, browse verified male therapists and schedule a private session between 8 AM and 11 PM.</p><div className="final-actions"><Magnetic><a className="primary-button" href={APP_LINK} target="_blank" rel="noreferrer">Book a massage <ArrowRight size={16} /></a></Magnetic><a className="whatsapp-button" href={WHATSAPP_LINK} target="_blank" rel="noreferrer"><MessageCircle />Chat on WhatsApp</a></div></div>
       </div>
     </section>
   )
