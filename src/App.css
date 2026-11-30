@@ -387,6 +387,14 @@
 }
 .experience-card:hover { transform: translateY(-4px); border-color: var(--color-border-strong); }
 .experience-card > img { width: 100%; height: 260px; object-fit: cover; }
+.experience-card picture {
+  display: block;
+  overflow: hidden;
+}
+.experience-card picture img {
+  transition: transform 600ms var(--ease-out-expo);
+}
+.experience-card:hover picture img { transform: scale(1.05); }
 .experience-card:nth-child(1) > img { object-position: 50% 44%; }
 .experience-card:nth-child(2) > img { object-position: 50% 52%; }
 .experience-card:nth-child(3) > img { object-position: 50% 46%; }
@@ -464,6 +472,9 @@
   background: linear-gradient(0deg, var(--overlay-strong), var(--overlay-medium) 48%, var(--overlay-soft) 100%);
 }
 .option-card img { width: 100%; height: 490px; object-fit: cover; }
+.option-card picture { display: block; overflow: hidden; }
+.option-card picture img { transition: transform 600ms var(--ease-out-expo), filter 180ms; }
+.option-card:hover picture img { transform: scale(1.04); }
 .option-copy { position: absolute; z-index: 2; left: 28px; right: 28px; bottom: 26px; }
 .option-copy > svg { width: 22px; height: 22px; color: var(--color-brand); }
 .option-copy p {

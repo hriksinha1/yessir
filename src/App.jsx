@@ -152,13 +152,53 @@ function TrustIndicators() {
 }
 
 function MassageServices() {
+  const ref = useRef(null)
+  const reducedMotion = useReducedMotion()
+  const finePointer = useFinePointer()
+  useGSAP(() => {
+    if (reducedMotion || !ref.current) return
+    gsap.from(ref.current.querySelectorAll('.experience-card'), {
+      opacity: 0,
+      y: DIST.lg,
+      duration: DUR.base,
+      stagger: STAGGER.tight,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: ref.current.querySelector('.experience-grid'),
+        start: TRIGGER.start,
+        once: TRIGGER.once,
+      },
+    })
+  }, { scope: ref, dependencies: [reducedMotion] })
+
+  useGSAP(() => {
+    if (reducedMotion || !finePointer || !ref.current) return
+    const cards = [...ref.current.querySelectorAll('.experience-card')]
+    const cleanups = cards.map((card) => {
+      const handleMove = (event) => {
+      const bounds = card.getBoundingClientRect()
+        const rotateY = ((event.clientX - bounds.left) / bounds.width - 0.5) * 7
+        const rotateX = -((event.clientY - bounds.top) / bounds.height - 0.5) * 7
+        gsap.to(card, { rotateX, rotateY, transformPerspective: 900, duration: 0.35, ease: 'power3.out' })
+      }
+      const handleLeave = () => gsap.to(card, { rotateX: 0, rotateY: 0, duration: 0.35, ease: 'power3.out' })
+      card.addEventListener('pointermove', handleMove)
+      card.addEventListener('pointerleave', handleLeave)
+      return () => {
+        card.removeEventListener('pointermove', handleMove)
+        card.removeEventListener('pointerleave', handleLeave)
+      }
+    })
+    return () => cleanups.forEach((cleanup) => cleanup())
+  }, { scope: ref, dependencies: [reducedMotion, finePointer] })
+
   const experiences = [
     { title: 'Massage at home', text: 'Professional wellness brought to your private space, with availability confirmed for your address.', image: 'massage-03.png', width: 1152, height: 768 },
     { title: 'Hotel session', text: 'A discreet option for supported hotel locations, with the same profile and booking experience.', image: 'massage-05.png', width: 1152, height: 768 },
     { title: 'YesRoom', text: 'A private-suite alternative in select cities, available when you prefer not to host the session.', image: 'massage-09.png', width: 1152, height: 768 },
   ]
   return (
-    <section className="experiences" id="experiences">
+    <section className="experiences" id="experiences" ref={ref}>
       <div className="container">
         <div className="section-heading"><p className="eyebrow">Massage experiences</p><h2>Professional care,<br />where you feel comfortable.</h2></div>
         <div className="experience-grid">
@@ -175,13 +215,31 @@ function MassageServices() {
 }
 
 function BookingProcess() {
+  const ref = useRef(null)
+  const reducedMotion = useReducedMotion()
+  useGSAP(() => {
+    if (reducedMotion || !ref.current) return
+    gsap.from(ref.current.querySelectorAll('.booking-card'), {
+      opacity: 0,
+      y: DIST.md,
+      duration: DUR.base,
+      stagger: STAGGER.tight,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: ref.current.querySelector('.booking-grid'),
+        start: TRIGGER.start,
+        once: TRIGGER.once,
+      },
+    })
+  }, { scope: ref, dependencies: [reducedMotion] })
+
   const steps = [
     ['01', 'Select therapist', 'Browse 300+ verified male profiles and choose by experience, preferences and availability.', Smartphone],
     ['02', 'Schedule timeslot', 'Choose an available date and time between 8 AM and 11 PM.', CalendarCheck],
     ['03', 'Confirm booking', 'Review your details, confirm the final price and relax while your therapist arrives.', BadgeCheck],
   ]
   return (
-    <section className="booking" id="booking">
+    <section className="booking" id="booking" ref={ref}>
       <div className="container">
         <div className="section-heading split-heading"><div><p className="eyebrow">Simple booking</p><h2>Book a massage<br />in three steps.</h2></div><p>Choose a professional, find a convenient time and confirm the details in a few clear steps.</p></div>
         <div className="booking-grid">
@@ -195,8 +253,27 @@ function BookingProcess() {
 }
 
 function ExperienceOptions() {
+  const ref = useRef(null)
+  const reducedMotion = useReducedMotion()
+  useGSAP(() => {
+    if (reducedMotion || !ref.current) return
+    const cards = ref.current.querySelectorAll('.option-card')
+    gsap.from(cards[0], {
+      clipPath: 'inset(0 100% 0 0)',
+      duration: 1.1,
+      ease: 'power4.inOut',
+      scrollTrigger: { trigger: ref.current, start: TRIGGER.start, once: TRIGGER.once },
+    })
+    gsap.from(cards[1], {
+      clipPath: 'inset(0 0 0 100%)',
+      duration: 1.1,
+      ease: 'power4.inOut',
+      scrollTrigger: { trigger: ref.current, start: TRIGGER.start, once: TRIGGER.once },
+    })
+  }, { scope: ref, dependencies: [reducedMotion] })
+
   return (
-    <section className="place-options" id="yesroom">
+    <section className="place-options" id="yesroom" ref={ref}>
       <div className="container">
         <div className="option-grid">
           <article className="option-card">
@@ -214,8 +291,27 @@ function ExperienceOptions() {
 }
 
 function TherapistShowcase() {
+  const ref = useRef(null)
+  const reducedMotion = useReducedMotion()
+  useGSAP(() => {
+    if (reducedMotion || !ref.current) return
+    gsap.from(ref.current.querySelector('.therapist-image'), {
+      clipPath: 'inset(0 100% 0 0)',
+      duration: 1.1,
+      ease: 'power4.inOut',
+      scrollTrigger: { trigger: ref.current, start: TRIGGER.start, once: TRIGGER.once },
+    })
+    gsap.from(ref.current.querySelector('.profile-note'), {
+      opacity: 0,
+      x: DIST.md,
+      duration: DUR.base,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: ref.current, start: TRIGGER.start, once: TRIGGER.once },
+    })
+  }, { scope: ref, dependencies: [reducedMotion] })
+
   return (
-    <section className="therapists">
+    <section className="therapists" ref={ref}>
       <div className="container therapist-grid">
         <div className="therapist-image">
           <Picture src="/assets/massage/massage-02.png" alt="Hands providing a professional back massage" width={687} height={1031} sizes="(max-width: 600px) calc(100vw - 40px), 52vw" />
@@ -249,8 +345,26 @@ function CityAvailability() {
 }
 
 function Testimonials() {
+  const ref = useRef(null)
+  const reducedMotion = useReducedMotion()
+  useGSAP(() => {
+    if (reducedMotion || !ref.current) return
+    gsap.from(ref.current.querySelectorAll('.review-card'), {
+      opacity: 0,
+      y: DIST.lg,
+      duration: DUR.base,
+      stagger: STAGGER.tight,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: ref.current.querySelector('.review-grid'),
+        start: TRIGGER.start,
+        once: TRIGGER.once,
+      },
+    })
+  }, { scope: ref, dependencies: [reducedMotion] })
+
   return (
-    <section className="testimonials">
+    <section className="testimonials" ref={ref}>
       <div className="container">
         <div className="section-heading split-heading"><div><p className="eyebrow">Client reviews</p><h2>Real experiences.<br />Private, professional.</h2></div><p>Verified feedback published from Yes Sir’s official Google and Play Store review presence.</p></div>
         <div className="review-grid">
@@ -264,8 +378,26 @@ function Testimonials() {
 }
 
 function TrustStandards() {
+  const ref = useRef(null)
+  const reducedMotion = useReducedMotion()
+  useGSAP(() => {
+    if (reducedMotion || !ref.current) return
+    gsap.from(ref.current.querySelectorAll('.standards-list article'), {
+      opacity: 0,
+      y: DIST.md,
+      duration: DUR.base,
+      stagger: STAGGER.tight,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: ref.current.querySelector('.standards-list'),
+        start: TRIGGER.start,
+        once: TRIGGER.once,
+      },
+    })
+  }, { scope: ref, dependencies: [reducedMotion] })
+
   return (
-    <section className="standards">
+    <section className="standards" ref={ref}>
       <div className="container standards-grid">
         <div><p className="eyebrow">Your privacy matters</p><h2>Professional care.<br />Clear boundaries.</h2></div>
         <div className="standards-list">
@@ -299,8 +431,35 @@ function FAQ() {
 }
 
 function FinalCTA() {
+  const ref = useRef(null)
+  const reducedMotion = useReducedMotion()
+  useGSAP(() => {
+    if (reducedMotion || !ref.current) return
+    gsap.from(ref.current.querySelector('.final-grid'), {
+      opacity: 0,
+      y: DIST.md,
+      duration: DUR.slow,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: ref.current,
+        start: TRIGGER.start,
+        once: TRIGGER.once,
+      },
+    })
+    gsap.from(ref.current.querySelector('.final-grid > picture'), {
+      clipPath: 'inset(100% 0 0 0)',
+      duration: DUR.hero,
+      ease: 'power4.inOut',
+      scrollTrigger: {
+        trigger: ref.current,
+        start: TRIGGER.start,
+        once: TRIGGER.once,
+      },
+    })
+  }, { scope: ref, dependencies: [reducedMotion] })
+
   return (
-    <section className="final-cta">
+    <section className="final-cta" ref={ref}>
       <div className="container final-grid">
         <Picture src="/assets/massage/massage-08.png" alt="A smiling client relaxing during a professional massage session" width={644} height={408} sizes="(max-width: 600px) calc(100vw - 40px), 48vw" />
         <div className="final-copy"><p className="eyebrow">Your next reset</p><h2>Choose your therapist.<br />Set your time. Relax.</h2><p>Select a location, browse verified male therapists and schedule a private session between 8 AM and 11 PM.</p><div className="final-actions"><a className="primary-button" href={APP_LINK} target="_blank" rel="noreferrer">Book a massage <ArrowRight size={16} /></a><a className="whatsapp-button" href={WHATSAPP_LINK} target="_blank" rel="noreferrer"><MessageCircle />Chat on WhatsApp</a></div></div>
