@@ -92,3 +92,15 @@ Fourteen reduced-motion baseline screenshots are stored in `qa/baseline/`.
 - Verified exact counts and H1 accessible names in reduced and normal motion modes.
 - Verified 14 viewports with no overflow or broken images.
 - `npm run lint` and `npm run build` passed.
+
+## Phase 6
+
+- Added one-pass scroll reveals for massage, booking, venue, therapist, review and standards sections.
+- Added card fade-rise stagger and pointer-fine 3D tilt with exact reset states.
+- Added image hover scale and arrow feedback using existing CSS overflow and focus contracts.
+- Added opposing curtain reveals for at-home and YesRoom cards.
+- Added therapist image/profile-note reveals.
+- Added testimonial and trust-standard once-only reveals.
+- Added final CTA block reveal and image curtain.
+- Corrected reveal completion states to `opacity: 1`, `y: 0` and `clipPath: inset(0)`.
+- Full-scroll smoke tests passed in normal and reduced-motion modes.

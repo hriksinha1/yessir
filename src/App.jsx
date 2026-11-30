@@ -157,9 +157,12 @@ function MassageServices() {
   const finePointer = useFinePointer()
   useGSAP(() => {
     if (reducedMotion || !ref.current) return
-    gsap.from(ref.current.querySelectorAll('.experience-card'), {
+    gsap.fromTo(ref.current.querySelectorAll('.experience-card'), {
       opacity: 0,
       y: DIST.lg,
+    }, {
+      opacity: 1,
+      y: 0,
       duration: DUR.base,
       stagger: STAGGER.tight,
       ease: 'power3.out',
@@ -219,9 +222,12 @@ function BookingProcess() {
   const reducedMotion = useReducedMotion()
   useGSAP(() => {
     if (reducedMotion || !ref.current) return
-    gsap.from(ref.current.querySelectorAll('.booking-card'), {
+    gsap.fromTo(ref.current.querySelectorAll('.booking-card'), {
       opacity: 0,
       y: DIST.md,
+    }, {
+      opacity: 1,
+      y: 0,
       duration: DUR.base,
       stagger: STAGGER.tight,
       ease: 'power3.out',
@@ -258,14 +264,18 @@ function ExperienceOptions() {
   useGSAP(() => {
     if (reducedMotion || !ref.current) return
     const cards = ref.current.querySelectorAll('.option-card')
-    gsap.from(cards[0], {
+    gsap.fromTo(cards[0], {
       clipPath: 'inset(0 100% 0 0)',
+    }, {
+      clipPath: 'inset(0)',
       duration: 1.1,
       ease: 'power4.inOut',
       scrollTrigger: { trigger: ref.current, start: TRIGGER.start, once: TRIGGER.once },
     })
-    gsap.from(cards[1], {
+    gsap.fromTo(cards[1], {
       clipPath: 'inset(0 0 0 100%)',
+    }, {
+      clipPath: 'inset(0)',
       duration: 1.1,
       ease: 'power4.inOut',
       scrollTrigger: { trigger: ref.current, start: TRIGGER.start, once: TRIGGER.once },
@@ -295,15 +305,20 @@ function TherapistShowcase() {
   const reducedMotion = useReducedMotion()
   useGSAP(() => {
     if (reducedMotion || !ref.current) return
-    gsap.from(ref.current.querySelector('.therapist-image'), {
+    gsap.fromTo(ref.current.querySelector('.therapist-image'), {
       clipPath: 'inset(0 100% 0 0)',
+    }, {
+      clipPath: 'inset(0)',
       duration: 1.1,
       ease: 'power4.inOut',
       scrollTrigger: { trigger: ref.current, start: TRIGGER.start, once: TRIGGER.once },
     })
-    gsap.from(ref.current.querySelector('.profile-note'), {
+    gsap.fromTo(ref.current.querySelector('.profile-note'), {
       opacity: 0,
       x: DIST.md,
+    }, {
+      opacity: 1,
+      x: 0,
       duration: DUR.base,
       ease: 'power3.out',
       scrollTrigger: { trigger: ref.current, start: TRIGGER.start, once: TRIGGER.once },
@@ -349,9 +364,12 @@ function Testimonials() {
   const reducedMotion = useReducedMotion()
   useGSAP(() => {
     if (reducedMotion || !ref.current) return
-    gsap.from(ref.current.querySelectorAll('.review-card'), {
+    gsap.fromTo(ref.current.querySelectorAll('.review-card'), {
       opacity: 0,
       y: DIST.lg,
+    }, {
+      opacity: 1,
+      y: 0,
       duration: DUR.base,
       stagger: STAGGER.tight,
       ease: 'power3.out',
@@ -382,9 +400,12 @@ function TrustStandards() {
   const reducedMotion = useReducedMotion()
   useGSAP(() => {
     if (reducedMotion || !ref.current) return
-    gsap.from(ref.current.querySelectorAll('.standards-list article'), {
+    gsap.fromTo(ref.current.querySelectorAll('.standards-list article'), {
       opacity: 0,
       y: DIST.md,
+    }, {
+      opacity: 1,
+      y: 0,
       duration: DUR.base,
       stagger: STAGGER.tight,
       ease: 'power3.out',
@@ -435,9 +456,12 @@ function FinalCTA() {
   const reducedMotion = useReducedMotion()
   useGSAP(() => {
     if (reducedMotion || !ref.current) return
-    gsap.from(ref.current.querySelector('.final-grid'), {
+    gsap.fromTo(ref.current.querySelector('.final-grid'), {
       opacity: 0,
       y: DIST.md,
+    }, {
+      opacity: 1,
+      y: 0,
       duration: DUR.slow,
       ease: 'power3.out',
       scrollTrigger: {
@@ -446,8 +470,10 @@ function FinalCTA() {
         once: TRIGGER.once,
       },
     })
-    gsap.from(ref.current.querySelector('.final-grid > picture'), {
+    gsap.fromTo(ref.current.querySelector('.final-grid > picture'), {
       clipPath: 'inset(100% 0 0 0)',
+    }, {
+      clipPath: 'inset(0)',
       duration: DUR.hero,
       ease: 'power4.inOut',
       scrollTrigger: {
