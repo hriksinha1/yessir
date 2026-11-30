@@ -36,3 +36,17 @@ Lighthouse mobile baseline:
 - First Contentful Paint: 0.5 s
 
 Fourteen reduced-motion baseline screenshots are stored in `qa/baseline/`.
+
+## Phase 2
+
+- Installed GSAP, GSAP React, Lenis and Zustand.
+- Added a single GSAP/ScrollTrigger/SplitText/Flip/DrawSVG registration module.
+- Added motion easing, duration, stagger, distance and trigger tokens.
+- Added motion, UI and booking Zustand stores with selector usage.
+- Added reduced-motion, fine-pointer and fonts-ready hooks.
+- Added Lenis provider with GSAP ticker integration and StrictMode-safe cleanup.
+- Removed native `scroll-behavior: smooth`.
+- Added inline motion gating and a three-second failsafe.
+- Added reusable `Reveal` and `SplitHeading` primitives.
+- Reduced motion was verified as native scroll; normal motion was verified with `motion-ok`.
+- Foundation smoke tests found no console errors, broken images or horizontal overflow.
