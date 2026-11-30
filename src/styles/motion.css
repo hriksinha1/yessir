@@ -1,0 +1,12 @@
+.motion-ok [data-reveal],
+.motion-ok [data-split-heading] {
+  opacity: 0;
+}
+
+.motion-failed [data-reveal],
+.motion-failed [data-split-heading] {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+  filter: none !important;
+}

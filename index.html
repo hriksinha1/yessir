@@ -16,6 +16,16 @@
     <title>YES-SIR — Premium Men's Massage & Wellness</title>
   </head>
   <body>
+    <script>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion-ok')
+      }
+      window.setTimeout(function () {
+        if (!document.documentElement.dataset.motionReady) {
+          document.documentElement.classList.add('motion-failed')
+        }
+      }, 3000)
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
