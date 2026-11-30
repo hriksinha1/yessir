@@ -1,41 +1,48 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, Menu, X, ArrowRight, Clock3, ShieldCheck, Star } from 'lucide-react'
+import {
+  ArrowRight, ChevronDown, Menu, X, ShieldCheck, LockKeyhole, Clock3,
+  UserRoundCheck, MapPin, Star, MessageCircle, CalendarCheck, Smartphone,
+  BadgeCheck, HeartHandshake, Building2, House,
+} from 'lucide-react'
 import './App.css'
 
-const services = [
-  ['Hourly bookings', 'hourly-bookings'],
-  ['Bathroom Cleaning', 'bathroom-surface-cleaning'],
-  ['Fridge Cleaning', 'fridge-surface-cleaning'],
-  ['Packing or Unpacking', 'packing-unpacking'],
-  ['Utensils', 'utensils'],
-  ['Kitchen Prep', 'kitchen-prep'],
-  ['Dusting & Wiping', 'dusting'],
-  ['Sweeping & Mopping', 'sweeping-mopping'],
-  ['Pre-Party Express Clean', 'pre-party-express-clean'],
-  ['Complete Wardrobe Cleaning', 'complete-wardrobe-cleaning'],
-  ['After-Party Express Clean', 'after-party-express-clean'],
-  ['Ironing & Folding', 'ironing-folding'],
-  ['Window Cleaning', 'window'],
-  ['Laundry', 'laundry'],
-  ['Kitchen Cleaning', 'kitchen-cleaning'],
-  ['Balcony Cleaning', 'balcony'],
-  ['Fan Cleaning', 'fan-cleaning'],
-  ['Kitchen Cabinet Cleaning', 'kitchen-cabinet-cleaning'],
-  ['Plant Care', 'plant-care'],
-  ['Car Surface Cleaning', 'car-surface-cleaning'],
+const APP_LINK = 'https://play.google.com/store/apps/details?id=com.kvar.yes_sir&hl=en-US'
+const IOS_APP_LINK = 'https://apps.apple.com/in/app/yes-sir-services/id6747015283'
+const WHATSAPP_LINK = 'https://wa.me/917603070744'
+
+const cities = [
+  ['Kolkata', '₹999', 'https://yes-sir.in/male-to-male-massage-kolkata'],
+  ['Mumbai', '₹1,599', 'https://yes-sir.in/male-to-male-massage-mumbai'],
+  ['Delhi', '₹1,599', 'https://yes-sir.in/male-to-male-massage-delhi'],
+  ['Gurgaon', '₹1,599', 'https://yes-sir.in/male-to-male-massage-gurgaon'],
+  ['Noida', '₹1,599', 'https://yes-sir.in/male-to-male-massage-noida'],
+  ['Bengaluru', '₹1,599', 'https://yes-sir.in/male-to-male-massage-bangalore'],
+  ['Hyderabad', '₹1,599', 'https://yes-sir.in/male-to-male-massage-hyderabad'],
+  ['Ahmedabad', '₹1,599', 'https://yes-sir.in/male-to-male-massage-ahmedabad'],
+  ['Pune', '₹1,599', 'https://yes-sir.in/male-to-male-massage-pune'],
+  ['Lucknow', '₹1,599', 'https://yes-sir.in/male-to-male-massage-lucknow'],
 ]
 
-const cities = ['Bengaluru', 'Delhi', 'Noida', 'Gurgaon', 'Mumbai', 'Pune', 'Hyderabad', 'Chennai', 'Jaipur', 'Kolkata', 'Ahmedabad']
+const reviews = [
+  ['“Amazing service. Well trained professionals. Etiquette and manners are upheld by the team. Its easy to book and plan and affordable as well.”', 'Nicholas Kumar', 'Google'],
+  ['“The masseuse was really professional and polite, and he knew the pressure points well. The session was relieving and satisfactory.”', 'Lalit Chetan', 'Play Store'],
+  ['“The massage services provided by Yes Sir are really very good. His etiquette and massage skills are excellent.”', 'Govind Naidu', 'Google'],
+  ['“All the therapists and staff are punctual, serious about their work, disciplined and professional.”', 'Shagnik Bhattacharyya', 'Play Store'],
+  ['“Both masseurs were very professional, clean and good at their job. Definitely will only be using Yes Sir app in the future.”', 'Rahul Raja', 'Google'],
+  ['“Easy booking, punctual therapist, clean setup, and professional service. Felt relaxed and refreshed.”', 'Ankur Poddar', 'Play Store'],
+]
 
 const faqs = [
-  ['What is Yes-Sir?', 'Yes-Sir is a household-services brand for convenient, professional home help. Service availability and booking details are confirmed for each location.'],
-  ['How do I book services?', 'Choose a service and request availability in your locality. Confirm the exact scope and timing before a booking is created.'],
-  ['How quickly can a professional reach my home?', 'Arrival times depend on location and availability. Service times are confirmed when a request is processed.'],
-  ['Can I schedule a booking for later?', 'Yes. You can choose scheduled booking and select a time that works for you.'],
-  ['Can I create a recurring booking?', 'Yes. Recurring slots let you choose regular service on a repeat schedule.'],
-  ['How is Yes-Sir different from hiring help directly?', 'Yes-Sir is designed around clear service selection, transparent scope and a convenient locality request process.'],
-  ['Where is Yes-Sir available?', 'Service availability varies by locality. Use the locality request to check the latest service coverage.'],
-  ['How can I contact customer support?', 'Contact details for Yes-Sir will appear here when official support channels are confirmed.'],
+  ['What is Yes Sir?', 'Yes Sir is a male-to-male home massage booking service in India. Men can book verified male therapists for private wellness sessions at home, in a hotel or in a YesRoom where available.'],
+  ['How does booking work?', 'Choose a verified therapist, pick a timeslot between 8 AM and 11 PM, confirm your address and complete the booking in the app.'],
+  ['Who are the therapists?', 'Yes Sir provides male therapists for a male-to-male massage experience. Profiles show experience and preferences so you can choose with confidence.'],
+  ['How are therapists verified?', 'The official Yes Sir process includes identity checks, training review and service onboarding before therapists appear in the app.'],
+  ['Is the service private and safe?', 'Bookings are designed to be discreet, with secure therapist details and clear hygiene and boundary guidelines. Human support is available before or after a session.'],
+  ['Can I book at home or in a hotel?', 'Yes Sir supports at-home massage, and hotel sessions are available where supported. Final availability depends on location and the booking address.'],
+  ['What is YesRoom?', 'YesRoom is Yes Sir’s private-suite option in select cities. It is available when you prefer not to host the session at home.'],
+  ['Which cities are covered?', 'Yes Sir serves Kolkata, Mumbai, Delhi, Gurgaon, Noida, Bengaluru, Hyderabad, Ahmedabad, Pune and Lucknow.'],
+  ['What does a session cost?', 'Doorstep sessions start from ₹999 + GST per hour in Kolkata and ₹1,599 + GST per hour in other listed cities. Final pricing depends on city, therapist, slot and add-ons.'],
+  ['How can I contact support?', 'Call +91 760 307 0744, email accounts@yes-sir.in or use WhatsApp chat. Support follows the 8 AM–11 PM booking window.'],
 ]
 
 function Header() {
@@ -44,18 +51,20 @@ function Header() {
   const headerRef = useRef(null)
 
   useEffect(() => {
-    const close = (event) => {
+    const handlePointer = (event) => {
       if (headerRef.current && !headerRef.current.contains(event.target)) setActiveMenu(null)
+    }
+    const handleKey = (event) => {
       if (event.key === 'Escape') {
         setActiveMenu(null)
         setMobileOpen(false)
       }
     }
-    document.addEventListener('mousedown', close)
-    document.addEventListener('keydown', close)
+    document.addEventListener('mousedown', handlePointer)
+    document.addEventListener('keydown', handleKey)
     return () => {
-      document.removeEventListener('mousedown', close)
-      document.removeEventListener('keydown', close)
+      document.removeEventListener('mousedown', handlePointer)
+      document.removeEventListener('keydown', handleKey)
     }
   }, [])
 
@@ -64,52 +73,43 @@ function Header() {
   return (
     <header className="header" ref={headerRef}>
       <div className="container nav">
-        <a className="brand" href="#" aria-label="Yes-Sir home">
+        <a className="brand" href="#" aria-label="YES-SIR home">
           <span className="brand-mark">Y</span>
-          <span>Yes-Sir</span>
+          <span>YES-SIR</span>
         </a>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          <a href="#why-us">Why us</a>
+        <nav className="desktop-nav" aria-label="Primary navigation">
+          <a href="#">Home</a>
           <div className="nav-dropdown">
-            <button type="button" onClick={() => toggleMenu('services')} aria-expanded={activeMenu === 'services'}>
-              Services <ChevronDown size={14} />
+            <button type="button" onClick={() => toggleMenu('massage')} aria-expanded={activeMenu === 'massage'}>
+              Massage <ChevronDown size={14} />
             </button>
-            {activeMenu === 'services' && (
-              <div className="dropdown-panel services-panel">
-                {services.map(([name]) => <a key={name} href="#services">{name}</a>)}
+            {activeMenu === 'massage' && (
+              <div className="dropdown-panel">
+                <a href="#experiences">Massage experiences</a>
+                <a href="#booking">How booking works</a>
+                <a href="#locations">Cities & pricing</a>
               </div>
             )}
           </div>
-          <div className="nav-dropdown">
-            <button type="button" onClick={() => toggleMenu('cities')} aria-expanded={activeMenu === 'cities'}>
-              Cities <ChevronDown size={14} />
-            </button>
-            {activeMenu === 'cities' && (
-              <div className="dropdown-panel cities-panel">
-                {cities.map((city) => <a key={city} href="#footer">{city}</a>)}
-              </div>
-            )}
-          </div>
-          <a href="#how-it-works">How it works</a>
+          <a href="#yesroom">YesRoom</a>
+          <a href="#booking">How it works</a>
+          <a href="https://yes-sir.in/about-us">About us</a>
           <a href="#faq">FAQs</a>
         </nav>
-        <button className="menu-button" type="button" aria-label="Open menu" aria-expanded={mobileOpen} onClick={() => setMobileOpen(!mobileOpen)}>
+        <a className="nav-cta" href={APP_LINK} target="_blank" rel="noreferrer">Book a massage</a>
+        <button className="menu-button" type="button" aria-label="Open navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen(!mobileOpen)}>
           {mobileOpen ? <X /> : <Menu />}
         </button>
       </div>
       {mobileOpen && (
         <nav className="mobile-nav" aria-label="Mobile navigation">
-          <a href="#why-us" onClick={() => setMobileOpen(false)}>Why us</a>
-          <button type="button" onClick={() => toggleMenu('mobile-services')} aria-expanded={activeMenu === 'mobile-services'}>
-            Services <ChevronDown size={16} />
-          </button>
-          {activeMenu === 'mobile-services' && <div className="mobile-submenu">{services.map(([name]) => <a key={name} href="#services" onClick={() => setMobileOpen(false)}>{name}</a>)}</div>}
-          <button type="button" onClick={() => toggleMenu('mobile-cities')} aria-expanded={activeMenu === 'mobile-cities'}>
-            Cities <ChevronDown size={16} />
-          </button>
-          {activeMenu === 'mobile-cities' && <div className="mobile-submenu">{cities.map((city) => <a key={city} href="#footer" onClick={() => setMobileOpen(false)}>{city}</a>)}</div>}
-          <a href="#how-it-works" onClick={() => setMobileOpen(false)}>How it works</a>
+          <a href="#" onClick={() => setMobileOpen(false)}>Home</a>
+          <a href="#experiences" onClick={() => setMobileOpen(false)}>Massage</a>
+          <a href="#yesroom" onClick={() => setMobileOpen(false)}>YesRoom</a>
+          <a href="#booking" onClick={() => setMobileOpen(false)}>How it works</a>
+          <a href="https://yes-sir.in/about-us" onClick={() => setMobileOpen(false)}>About us</a>
           <a href="#faq" onClick={() => setMobileOpen(false)}>FAQs</a>
+          <a className="mobile-cta" href={APP_LINK} target="_blank" rel="noreferrer">Book a massage</a>
         </nav>
       )}
     </header>
@@ -121,130 +121,165 @@ function Hero() {
     <section className="hero">
       <div className="container hero-grid">
         <div className="hero-copy">
-          <p className="availability"><span />Trusted home support · availability by locality</p>
-          <h1>Trusted house help<br />in minutes!</h1>
-          <p className="hero-description">Your home, professionally cared for — exactly when you need it.</p>
-          <a className="locality-button" href="#footer">Request Yes-Sir in your locality <ArrowRight size={16} /></a>
+          <p className="availability"><span />Exclusively for men · Male therapists</p>
+          <h1>Elite Pampering<br />for Men, by Men.</h1>
+          <p className="hero-description">Book verified male therapists for a private massage experience, right at your doorstep.</p>
           <div className="hero-actions">
-            <div className="rating">
-              <span className="rating-stars">★★★★★</span>
-              <strong>Trusted</strong>
-              <span>professionals, clear service scope</span>
-              <small>Availability varies by locality</small>
-            </div>
+            <a className="primary-button" href={APP_LINK} target="_blank" rel="noreferrer">Book a massage <ArrowRight size={16} /></a>
+            <a className="text-button" href="#experiences">Explore experiences <ArrowRight size={16} /></a>
+          </div>
+          <div className="hero-trust">
+            <span><ShieldCheck />Verified male therapists</span>
+            <span><LockKeyhole />Private booking</span>
+            <span><MessageCircle />Human support</span>
           </div>
         </div>
-        <div className="hero-image-wrap">
-          <img src="/assets/hero-pro-namaste.png" alt="A household professional welcoming a customer" fetchPriority="high" />
+        <div className="hero-media">
+          <img src="/assets/massage/massage-06.png" alt="Professional male massage therapist providing a private wellness session" fetchPriority="high" />
+          <div className="hero-badge"><span>300+</span><small>Verified profiles</small></div>
         </div>
       </div>
     </section>
   )
 }
 
-function PressStrip() {
-  const logos = [
-    ['Bloomberg', 'bloomberg.svg'],
-    ['Business Standard', 'business-standard.png'],
-    ['The Economic Times', 'economic-times.svg'],
-    ['India Today', 'india-today.png'],
-    ['YourStory', 'yourstory.svg'],
-    ['Inc42', 'inc42.png'],
+function TrustIndicators() {
+  return (
+    <section className="trust-strip" aria-label="Yes Sir trust indicators">
+      <div className="container trust-grid">
+        <article><strong>1,50,000+</strong><span>men have trusted Yes Sir</span></article>
+        <article><strong>300+</strong><span>verified therapist profiles</span></article>
+        <article><strong>10</strong><span>cities currently served</span></article>
+        <article><strong>8 AM–11 PM</strong><span>booking window</span></article>
+      </div>
+    </section>
+  )
+}
+
+function MassageServices() {
+  const experiences = [
+    { title: 'Massage at home', text: 'Professional wellness brought to your private space, with availability confirmed for your address.', image: 'massage-03.png' },
+    { title: 'Hotel session', text: 'A discreet option for supported hotel locations, with the same profile and booking experience.', image: 'massage-05.png' },
+    { title: 'YesRoom', text: 'A private-suite alternative in select cities, available when you prefer not to host the session.', image: 'massage-09.png' },
   ]
   return (
-    <section className="press-strip" aria-label="Featured press">
-      <div className="container press-row">
-        <span className="press-label">Featured in</span>
-        <div className="press-logos">
-          {logos.map(([name, file]) => <img key={name} src={`/press/${file}`} alt={name} />)}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Stats() {
-  const stats = [
-    ['500,000+', 'Homes that trust us', <ShieldCheck key="shield" size={16} />],
-    ['1,000,000+', 'Hours saved', <Clock3 key="clock" size={16} />],
-    ['10,000+', 'Professionals', <Star key="star" size={16} />],
-  ]
-  return (
-    <section className="why-us" id="why-us">
+    <section className="experiences" id="experiences">
       <div className="container">
-        <p className="eyebrow">Why us</p>
-        <h2>No more planning<br />around your house help.</h2>
-        <p className="section-description">Our professional team is focused on dependable, carefully scoped help.</p>
-        <div className="stats-grid">
-          {stats.map(([value, label, icon]) => (
-            <article className="stat-card" key={label}>
-              <div className="stat-icon">{icon}</div>
-              <strong>{value}</strong>
-              <span>{label}</span>
-            </article>
-          ))}
+        <div className="section-heading">
+          <p className="eyebrow">Massage experiences</p>
+          <h2>Professional care,<br />where you feel comfortable.</h2>
         </div>
-      </div>
-    </section>
-  )
-}
-
-function Services() {
-  return (
-    <section className="services" id="services">
-      <div className="container">
-        <p className="eyebrow">Our Services</p>
-        <h2>Book trusted house help.</h2>
-        <p className="section-description">From hourly bookings to express cleans to daily upkeep, Yes-Sir has you covered.</p>
-        <div className="service-grid">
-          {services.map(([name, file]) => (
-            <a className="service-card" href="#" key={name} aria-label={`Book ${name}`}>
-              <img src={`/assets/${file}.webp`} alt="" loading="lazy" />
-              <div className="service-card-footer"><span>{name}</span><ArrowRight size={13} /></div>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function HowItWorks() {
-  const steps = [
-    {
-      title: 'Pick from 20 trusted services',
-      copy: 'Browse trusted service categories - from hourly bookings to per-task jobs to express cleans.',
-      screens: ['/app-screens/step-1-a.webp', '/app-screens/step-1-b.webp', '/app-screens/step-1-c.webp'],
-    },
-    {
-      title: 'Add it to your cart',
-      copy: 'Stack multiple tasks into one booking. Your Pro handles them all in a single visit.',
-      screens: ['/app-screens/step-2.webp'],
-    },
-    {
-      title: 'Choose instant, scheduled, or recurring. Pay & done!',
-      copy: 'Request help promptly, book for later or arrange a recurring visit.',
-      screens: ['/app-screens/step-3-a-instant.webp', '/app-screens/step-3-b-scheduled.webp', '/app-screens/step-3-c-recurring.webp'],
-    },
-  ]
-  return (
-    <section className="how-it-works" id="how-it-works">
-      <div className="container">
-        <h2>Simple steps to a cleaner home.</h2>
-        <p>Follow these simple steps to get house help in 15 minutes.</p>
-        <div className="steps-grid">
-          {steps.map((step, index) => (
-            <article className="step-card" key={step.title}>
-              <div className={`phone-stage stage-${index + 1}`}>
-                {step.screens.map((screen, screenIndex) => (
-                  <img key={screen} src={screen} alt="" loading="lazy" className={`phone phone-${screenIndex + 1}`} />
-                ))}
+        <div className="experience-grid">
+          {experiences.map((item) => (
+            <article className="experience-card" key={item.title}>
+              <img src={`/assets/massage/${item.image}`} alt={`${item.title} massage experience`} loading="lazy" />
+              <div className="experience-copy">
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <a href={APP_LINK} target="_blank" rel="noreferrer">Check availability <ArrowRight size={15} /></a>
               </div>
-              <span className="step-number">STEP {index + 1}</span>
-              <h3>{step.title}</h3>
-              <p>{step.copy}</p>
             </article>
           ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function BookingProcess() {
+  const steps = [
+    ['01', 'Select therapist', 'Browse 300+ verified male profiles and choose by experience, preferences and availability.', Smartphone],
+    ['02', 'Schedule timeslot', 'Choose an available date and time between 8 AM and 11 PM.', CalendarCheck],
+    ['03', 'Confirm booking', 'Review your details, confirm the final price and relax while your therapist arrives.', BadgeCheck],
+  ]
+  return (
+    <section className="booking" id="booking">
+      <div className="container">
+        <div className="section-heading split-heading">
+          <div><p className="eyebrow">Simple booking</p><h2>Book a massage<br />in three steps.</h2></div>
+          <p>Choose a professional, find a convenient time and confirm the details in a few clear steps.</p>
+        </div>
+        <div className="booking-grid">
+          {steps.map(([number, title, text, Icon]) => (
+            <article className="booking-card" key={number}>
+              <div className="booking-top"><span>{number}</span><Icon /></div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function ExperienceOptions() {
+  return (
+    <section className="place-options" id="yesroom">
+      <div className="container">
+        <div className="option-grid">
+          <article className="option-card">
+            <img src="/assets/massage/massage-07.png" alt="Professional massage session delivered at a private location" loading="lazy" />
+            <div className="option-copy"><House /><p>At your place</p><h3>Home or hotel,<br />without compromise.</h3><a href={APP_LINK} target="_blank" rel="noreferrer">Check your address <ArrowRight size={15} /></a></div>
+          </article>
+          <article className="option-card">
+            <img src="/assets/massage/massage-10.png" alt="Private premium wellness space" loading="lazy" />
+            <div className="option-copy"><Building2 /><p>YesRoom</p><h3>A private suite<br />in selected cities.</h3><a href="https://yes-sir.in/" target="_blank" rel="noreferrer">Explore availability <ArrowRight size={15} /></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function TherapistShowcase() {
+  return (
+    <section className="therapists">
+      <div className="container therapist-grid">
+        <div className="therapist-image">
+          <img src="/assets/massage/massage-02.png" alt="Male therapist preparing for a professional massage session" loading="lazy" />
+          <div className="profile-note"><UserRoundCheck /><span><strong>300+</strong> verified profiles</span></div>
+        </div>
+        <div className="therapist-copy">
+          <p className="eyebrow">Therapist experience</p>
+          <h2>Choose with confidence.</h2>
+          <p>Compare available male therapists by profile experience and preferences before confirming a private session.</p>
+          <ul>
+            <li><UserRoundCheck />Identity and training review</li>
+            <li><HeartHandshake />Clear service boundaries</li>
+            <li><LockKeyhole />Discreet booking details</li>
+          </ul>
+          <a className="secondary-button" href={APP_LINK} target="_blank" rel="noreferrer">Browse therapists <ArrowRight size={16} /></a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function CityAvailability() {
+  const [city, setCity] = useState('Kolkata')
+  const selected = cities.find(([name]) => name === city) || cities[0]
+  return (
+    <section className="locations" id="locations">
+      <div className="container">
+        <div className="section-heading split-heading">
+          <div><p className="eyebrow">Cities & pricing</p><h2>Find your city.</h2></div>
+          <p>Starting rates help you plan. Confirm the final price in the app for your exact location, therapist and slot.</p>
+        </div>
+        <div className="city-layout">
+          <div className="city-selector" aria-label="Choose a city">
+            {cities.map(([name]) => (
+              <button type="button" key={name} className={city === name ? 'active' : ''} onClick={() => setCity(name)} aria-pressed={city === name}>{name}</button>
+            ))}
+          </div>
+          <article className="price-card">
+            <MapPin />
+            <p>{selected[0]}</p>
+            <span>Starting from</span>
+            <strong>{selected[1]}<small>/hr</small></strong>
+            <small>+ GST · doorstep male massage</small>
+            <a href={selected[2]} target="_blank" rel="noreferrer">View city booking <ArrowRight size={15} /></a>
+          </article>
         </div>
       </div>
     </section>
@@ -252,24 +287,19 @@ function HowItWorks() {
 }
 
 function Testimonials() {
-  const reviews = [
-    ['“A clear, convenient way to arrange household help around the week.”', 'A', 'Illustrative review', 'Community'],
-    ['“A simple service request that keeps the scope and timing easy to understand.”', 'B', 'Illustrative review', 'Community'],
-    ['“Professional help with attention to detail makes everyday upkeep easier.”', 'C', 'Illustrative review', 'Community'],
-    ['“Flexible options are helpful for both quick visits and regular support.”', 'D', 'Illustrative review', 'Community'],
-  ]
   return (
     <section className="testimonials">
       <div className="container">
-        <p className="eyebrow">Our Community</p>
-        <h2>Loved by Yes-Sir<br />homes.</h2>
-        <p className="section-description">Illustrative customer feedback — replace with verified reviews before publishing.</p>
-        <div className="testimonial-grid">
-          {reviews.map(([text, initial, name, locality]) => (
-            <article className="testimonial-card" key={name}>
-              <div className="testimonial-stars">★★★★★</div>
+        <div className="section-heading split-heading">
+          <div><p className="eyebrow">Client reviews</p><h2>Real experiences.<br />Private, professional.</h2></div>
+          <p>Verified feedback published from Yes Sir’s official Google and Play Store review presence.</p>
+        </div>
+        <div className="review-grid">
+          {reviews.map(([text, name, source]) => (
+            <article className="review-card" key={name}>
+              <div className="review-stars">★★★★★</div>
               <p>{text}</p>
-              <div className="reviewer"><span>{initial}</span><div><strong>{name}</strong><small>{locality}</small></div></div>
+              <div className="reviewer"><span>{name[0]}</span><div><strong>{name}</strong><small>{source}</small></div></div>
             </article>
           ))}
         </div>
@@ -278,20 +308,35 @@ function Testimonials() {
   )
 }
 
-function Faq() {
+function TrustStandards() {
+  return (
+    <section className="standards">
+      <div className="container standards-grid">
+        <div>
+          <p className="eyebrow">Your privacy matters</p>
+          <h2>Professional care.<br />Clear boundaries.</h2>
+        </div>
+        <div className="standards-list">
+          <article><ShieldCheck /><div><h3>Verified profiles</h3><p>Identity checks and service onboarding before therapists appear in the app.</p></div></article>
+          <article><LockKeyhole /><div><h3>Discreet booking</h3><p>Private appointment details and confidential sessions.</p></div></article>
+          <article><HeartHandshake /><div><h3>Clear service standards</h3><p>Hygiene and boundary guidelines support a respectful experience.</p></div></article>
+          <article><Clock3 /><div><h3>Human support</h3><p>Help is available before or after your session through the official support channels.</p></div></article>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function FAQ() {
   const [open, setOpen] = useState(0)
   return (
     <section className="faq" id="faq">
       <div className="container faq-container">
-        <h2>Frequently Asked Questions</h2>
+        <div className="section-heading centered"><p className="eyebrow">Questions</p><h2>Before your session</h2></div>
         <div className="faq-list">
           {faqs.map(([question, answer], index) => (
             <article className={`faq-item ${open === index ? 'open' : ''}`} key={question}>
-              <h3>
-                <button type="button" aria-expanded={open === index} aria-controls={`faq-answer-${index}`} onClick={() => setOpen(open === index ? -1 : index)}>
-                  <span>{question}</span><ChevronDown size={16} />
-                </button>
-              </h3>
+              <h3><button type="button" aria-expanded={open === index} aria-controls={`faq-answer-${index}`} onClick={() => setOpen(open === index ? -1 : index)}><span>{question}</span><ChevronDown /></button></h3>
               <div className="faq-answer" id={`faq-answer-${index}`} hidden={open !== index}><p>{answer}</p></div>
             </article>
           ))}
@@ -301,19 +346,19 @@ function Faq() {
   )
 }
 
-function DownloadCta() {
+function FinalCTA() {
   return (
-    <section className="download-section">
-      <div className="container">
-        <div className="download-card">
-          <div className="cta-phones" aria-hidden="true">
-            <img src="/app-screens/step-1-a.webp" alt="" className="cta-phone left" />
-            <img src="/app-screens/step-2.webp" alt="" className="cta-phone center" />
-            <img src="/app-screens/step-3-a-instant.webp" alt="" className="cta-phone right" />
+    <section className="final-cta">
+      <div className="container final-grid">
+        <img src="/assets/massage/massage-10.png" alt="Relaxed private professional massage experience" loading="lazy" />
+        <div className="final-copy">
+          <p className="eyebrow">Your next reset</p>
+          <h2>Choose your therapist.<br />Set your time. Relax.</h2>
+          <p>Select a location, browse verified male therapists and schedule a private session between 8 AM and 11 PM.</p>
+          <div className="final-actions">
+            <a className="primary-button" href={APP_LINK} target="_blank" rel="noreferrer">Book a massage <ArrowRight size={16} /></a>
+            <a className="whatsapp-button" href={WHATSAPP_LINK} target="_blank" rel="noreferrer"><MessageCircle />Chat on WhatsApp</a>
           </div>
-          <h2>Get trusted house help in<br />minutes.</h2>
-          <p>Discover convenient home services, whenever you need them.</p>
-          <a className="locality-button" href="#footer">Request availability <ArrowRight size={16} /></a>
         </div>
       </div>
     </section>
@@ -322,17 +367,17 @@ function DownloadCta() {
 
 function Footer() {
   return (
-    <footer className="footer" id="footer">
+    <footer className="footer">
       <div className="container">
         <div className="footer-grid">
-          <div><div className="footer-brand"><span className="brand-mark">Y</span><span>Yes-Sir</span></div><p>Trusted household support for modern homes.</p><span>Official contact details to be confirmed</span></div>
-          <div><h3>Support</h3><a href="#faq">FAQs</a><a href="#faq">Customer support</a><a href="#how-it-works">How it works</a></div>
-          <div><h3>Company</h3><a href="#why-us">Why Yes-Sir</a><a href="#footer">Careers</a><a href="#footer">Press</a></div>
-          <div><h3>Legal</h3><a href="#footer">Privacy policy</a><a href="#footer">Terms</a><a href="#footer">Safety</a></div>
-          <div><h3>Press</h3><a href="#footer">Bloomberg</a><a href="#footer">Reuters</a><a href="#footer">Economic Times</a></div>
+          <div className="footer-brand-column"><a className="footer-brand" href="#"><span className="brand-mark">Y</span><span>YES-SIR</span></a><p>Elite pampering for men, by men.</p><a href="tel:+917603070744">+91 760 307 0744</a><a href="mailto:accounts@yes-sir.in">accounts@yes-sir.in</a></div>
+          <div><h3>Experience</h3><a href="#experiences">Massage</a><a href="#yesroom">YesRoom</a><a href="#booking">How it works</a></div>
+          <div><h3>Company</h3><a href="https://yes-sir.in/about-us">About us</a><a href="https://yes-sir.in/contact-us">Contact</a><a href="https://yes-sir.in/">Official website</a></div>
+          <div><h3>Legal</h3><a href="https://yes-sir.in/privacy-policy">Privacy policy</a><a href="https://yes-sir.in/terms-of-service">Terms of service</a><a href="https://yes-sir.in/cancellation-refund">Cancellation & refund</a></div>
+          <div><h3>Download</h3><a href={APP_LINK} target="_blank" rel="noreferrer">Google Play</a><a href={IOS_APP_LINK} target="_blank" rel="noreferrer">App Store</a><a href={WHATSAPP_LINK} target="_blank" rel="noreferrer">WhatsApp support</a></div>
         </div>
-        <div className="footer-links"><div><b>All Services</b><span>Hourly bookings · Cleaning · Laundry · Ironing · Kitchen prep</span></div><div><b>All Cities</b><span>{cities.join(' · ')}</span></div></div>
-        <div className="footer-bottom"><span>© 2026 Yes-Sir. All rights reserved.</span><div><a href="#footer">Official social profiles pending</a></div></div>
+        <div className="city-footer"><strong>Available cities</strong><p>{cities.map(([name]) => name).join(' · ')}</p></div>
+        <div className="footer-bottom"><span>© 2026 YES-SIR. All rights reserved.</span><span>Male-to-male wellness, exclusively for men.</span></div>
       </div>
     </footer>
   )
@@ -344,13 +389,16 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-        <PressStrip />
-        <Stats />
-        <Services />
-        <HowItWorks />
+        <TrustIndicators />
+        <MassageServices />
+        <BookingProcess />
+        <ExperienceOptions />
+        <TherapistShowcase />
+        <CityAvailability />
         <Testimonials />
-        <Faq />
-        <DownloadCta />
+        <TrustStandards />
+        <FAQ />
+        <FinalCTA />
       </main>
       <Footer />
     </>
