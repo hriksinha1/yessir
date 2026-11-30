@@ -8,5 +8,7 @@ export const useUIStore = create((set) => ({
   setMobileOpen: (mobileOpen) => set({ mobileOpen }),
   setDropdown: (dropdown) => set({ dropdown }),
   setHeaderHidden: (headerHidden) => set({ headerHidden }),
-  setActiveSection: (activeSection) => set({ activeSection }),
+  setActiveSection: (activeSection) => set((state) => ({
+    activeSection: typeof activeSection === 'function' ? activeSection(state.activeSection) : activeSection,
+  })),
 }))

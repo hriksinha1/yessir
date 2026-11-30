@@ -6,6 +6,7 @@ import {
 } from 'lucide-react'
 import Header from './components/layout/Header.jsx'
 import Footer from './components/layout/Footer.jsx'
+import Preloader from './components/layout/Preloader.jsx'
 import Picture from './components/ui/Picture.jsx'
 import { APP_LINK, WHATSAPP_LINK, cities, reviews, faqs } from './content/data.js'
 import './App.css'
@@ -211,6 +212,7 @@ function FinalCTA() {
 export default function App() {
   return (
     <>
+      <Preloader />
       <Header />
       <main>
         <Hero /><TrustIndicators /><MassageServices /><BookingProcess /><ExperienceOptions />

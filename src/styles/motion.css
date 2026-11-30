@@ -10,3 +10,36 @@
   clip-path: none !important;
   filter: none !important;
 }
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--color-bg);
+  clip-path: inset(0);
+}
+.preloader-mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px 10px 10px 3px;
+  background: var(--color-brand);
+  color: var(--color-text-on-brand);
+  font-family: var(--font-display);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-bold);
+}
+.preloader-word-wrap { overflow: hidden; }
+.preloader-word {
+  display: block;
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.02em;
+}
