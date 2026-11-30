@@ -1,4 +1,5 @@
 import { APP_LINK, IOS_APP_LINK, WHATSAPP_LINK, cities } from '../../content/data.js'
+import { scrollToTarget } from '../../motion/scrollTo.js'
 
 export default function Footer() {
   return (
@@ -6,7 +7,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand-column">
-            <a className="footer-brand" href="#"><span className="brand-mark">Y</span><span>YES-SIR</span></a>
+            <a className="footer-brand" href="#" onClick={(event) => { event.preventDefault(); scrollToTarget('#') }}><span className="brand-mark">Y</span><span>YES-SIR</span></a>
             <p>Elite pampering for men, by men.</p>
             <a href="tel:+917603070744">+91 760 307 0744</a>
             <a href="mailto:accounts@yes-sir.in">accounts@yes-sir.in</a>

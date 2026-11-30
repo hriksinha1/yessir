@@ -43,3 +43,10 @@
   font-weight: var(--weight-bold);
   letter-spacing: -0.02em;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader,
+  .scroll-progress {
+    display: none;
+  }
+}

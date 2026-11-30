@@ -153,7 +153,9 @@ export default function Header() {
             <button type="button" onClick={() => toggleMenu('massage')} aria-expanded={dropdown === 'massage'} aria-controls="massage-menu">
               Massage <ChevronDown size={14} />
             </button>
-            <div className={`dropdown-panel ${dropdown === 'massage' ? 'open' : ''}`} id="massage-menu" aria-hidden={dropdown !== 'massage'}>
+            <div className={`dropdown-panel ${dropdown === 'massage' ? 'open' : ''}`} id="massage-menu" aria-hidden={dropdown !== 'massage'} onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setDropdown(null)
+            }}>
               <a href="#experiences" onClick={(event) => handleAnchor(event, '#experiences')}>Massage experiences</a>
               <a href="#booking" onClick={(event) => handleAnchor(event, '#booking')}>How booking works</a>
               <a href="#locations" onClick={(event) => handleAnchor(event, '#locations')}>Cities & pricing</a>
