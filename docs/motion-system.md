@@ -104,3 +104,16 @@ Fourteen reduced-motion baseline screenshots are stored in `qa/baseline/`.
 - Added final CTA block reveal and image curtain.
 - Corrected reveal completion states to `opacity: 1`, `y: 0` and `clipPath: inset(0)`.
 - Full-scroll smoke tests passed in normal and reduced-motion modes.
+
+## Phase 7
+
+- Moved city selection into the Zustand booking store.
+- Added GSAP Flip positioning for the active-city selector indicator.
+- Added polite live-region updates and masked vertical price/city swaps.
+- Added interruptible height-animated FAQ open and close behavior.
+- Added FAQ chevron and hidden-state behavior in both motion modes.
+- Added reusable pointer-fine magnetic label behavior for primary CTAs.
+- Added primary button active scale and arrow travel feedback.
+- Verified Mumbai selection, ₹1,599/hr price output and live-region markup.
+- Verified FAQ open, close and hidden-height cleanup.
+- Verified 14 responsive viewports with no overflow or broken images.
