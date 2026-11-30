@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import {
   ArrowRight, ShieldCheck, LockKeyhole, Clock3,
   UserRoundCheck, MapPin, MessageCircle, CalendarCheck, Smartphone,
@@ -8,16 +8,97 @@ import Header from './components/layout/Header.jsx'
 import Footer from './components/layout/Footer.jsx'
 import Preloader from './components/layout/Preloader.jsx'
 import Picture from './components/ui/Picture.jsx'
+import CountUp from './components/ui/CountUp.jsx'
 import { APP_LINK, WHATSAPP_LINK, cities, reviews, faqs } from './content/data.js'
+import { gsap, SplitText, useGSAP } from './motion/gsap.js'
+import { DUR, DIST, STAGGER, TRIGGER } from './motion/tokens.js'
+import useReducedMotion from './hooks/useReducedMotion.js'
+import useFinePointer from './hooks/useFinePointer.js'
+import useFontsReady from './hooks/useFontsReady.js'
+import { useMotionStore } from './store/useMotionStore.js'
 import './App.css'
 
 function Hero() {
+  const ref = useRef(null)
+  const reducedMotion = useReducedMotion()
+  const finePointer = useFinePointer()
+  const fontsReady = useFontsReady()
+  const preloaderDone = useMotionStore((state) => state.preloaderDone)
+
+  useGSAP(() => {
+    if (reducedMotion) return
+    if (!preloaderDone) return
+    if (!ref.current) return
+
+    let split
+    try {
+      split = new SplitText(ref.current.querySelector('h1'), {
+        type: 'lines',
+        mask: 'lines',
+        aria: 'hidden',
+        autoSplit: true,
+      })
+    } catch {
+      split = null
+    }
+
+    const timeline = gsap.timeline({ defaults: { ease: 'expo.out' } })
+    timeline
+      .from(ref.current.querySelector('.availability'), { opacity: 0, y: DIST.sm, duration: DUR.base })
+      .from(split?.lines || ref.current.querySelector('h1'), { yPercent: 110, duration: 1.1, stagger: STAGGER.base }, 0.12)
+      .from(ref.current.querySelector('.hero-description'), { opacity: 0, y: DIST.sm, duration: DUR.base }, 0.58)
+      .from(ref.current.querySelectorAll('.hero-actions > *'), { opacity: 0, y: DIST.sm, duration: DUR.base, stagger: 0.08 }, 0.72)
+      .from(ref.current.querySelectorAll('.hero-trust > span'), { opacity: 0, y: DIST.sm, duration: DUR.base, stagger: STAGGER.tight }, 0.88)
+      .from(ref.current.querySelector('.hero-media'), { clipPath: 'inset(100% 0 0 0 round 18px 18px 0 0)', duration: DUR.hero, ease: 'power4.inOut' }, 0.2)
+      .from(ref.current.querySelector('.hero-media img'), { scale: 1.15, duration: DUR.hero, ease: 'power3.out' }, 0.2)
+      .from(ref.current.querySelector('.hero-badge'), { scale: 0.6, duration: DUR.base, ease: 'back.out(1.4)' }, 0.95)
+
+    const media = ref.current.querySelector('.hero-media')
+    const copy = ref.current.querySelector('.hero-copy')
+    const scrub = gsap.timeline({
+      scrollTrigger: {
+        trigger: ref.current,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 0.6,
+      },
+    })
+    scrub
+      .to(media, { yPercent: 8, scale: 1.06, ease: 'none' }, 0)
+      .to(copy, { y: -32, ease: 'none' }, 0)
+
+    if (finePointer && media) {
+      const moveX = gsap.quickTo(media, 'x', { duration: 0.8, ease: 'power3.out' })
+      const moveY = gsap.quickTo(media, 'y', { duration: 0.8, ease: 'power3.out' })
+      const handleMove = (event) => {
+        const bounds = media.getBoundingClientRect()
+        const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 20
+        const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 20
+        moveX(x)
+        moveY(y)
+      }
+      const handleLeave = () => {
+        moveX(0)
+        moveY(0)
+      }
+      media.addEventListener('pointermove', handleMove)
+      media.addEventListener('pointerleave', handleLeave)
+      return () => {
+        media.removeEventListener('pointermove', handleMove)
+        media.removeEventListener('pointerleave', handleLeave)
+        split?.revert()
+      }
+    }
+
+    return () => split?.revert()
+  }, { scope: ref, dependencies: [reducedMotion, finePointer, fontsReady, preloaderDone] })
+
   return (
-    <section className="hero">
+    <section className="hero" ref={ref}>
       <div className="container hero-grid">
         <div className="hero-copy">
           <p className="availability"><span />Exclusively for men · Male therapists</p>
-          <h1>Elite Pampering<br />for Men, by Men.</h1>
+          <h1 aria-label="Elite Pampering for Men, by Men.">Elite Pampering<br />for Men, by Men.</h1>
           <p className="hero-description">Book verified male therapists for a private massage experience, right at your doorstep.</p>
           <div className="hero-actions">
             <a className="primary-button" href={APP_LINK} target="_blank" rel="noreferrer">Book a massage <ArrowRight size={16} /></a>
@@ -39,12 +120,31 @@ function Hero() {
 }
 
 function TrustIndicators() {
+  const ref = useRef(null)
+  const reducedMotion = useReducedMotion()
+
+  useGSAP(() => {
+    if (reducedMotion || !ref.current) return
+    gsap.from(ref.current.querySelectorAll('.trust-grid article'), {
+      opacity: 0,
+      y: DIST.sm,
+      duration: DUR.base,
+      stagger: STAGGER.base,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: ref.current,
+        start: TRIGGER.start,
+        once: TRIGGER.once,
+      },
+    })
+  }, { scope: ref, dependencies: [reducedMotion] })
+
   return (
-    <section className="trust-strip" aria-label="Yes Sir trust indicators">
+    <section className="trust-strip" ref={ref} aria-label="Yes Sir trust indicators">
       <div className="container trust-grid">
-        <article><strong>1,50,000+</strong><span>men have trusted Yes Sir</span></article>
-        <article><strong>300+</strong><span>verified therapist profiles</span></article>
-        <article><strong>10</strong><span>cities currently served</span></article>
+        <article><strong><CountUp to={150000} format="indian" suffix="+" /></strong><span>men have trusted Yes Sir</span></article>
+        <article><strong><CountUp to={300} suffix="+" /></strong><span>verified therapist profiles</span></article>
+        <article><strong><CountUp to={10} /></strong><span>cities currently served</span></article>
         <article><strong>8 AM–11 PM</strong><span>booking window</span></article>
       </div>
     </section>
