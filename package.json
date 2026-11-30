@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "qa:shots": "node scripts/qa-screenshots.mjs",
-    "qa:shots:motion": "node scripts/qa-screenshots.mjs --motion"
+    "qa:shots:motion": "node scripts/qa-screenshots.mjs --motion",
+    "qa:diff": "node scripts/qa-diff.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.84.0",
