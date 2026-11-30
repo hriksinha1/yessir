@@ -902,6 +902,8 @@
   .hero h1 { font-size: clamp(42px, 12vw, 52px); }
   .hero-description { max-width: 390px; font-size: var(--text-body-sm); }
   .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .magnetic,
+  .final-actions .magnetic { width: 100%; }
   .primary-button { width: 100%; }
   .text-button { justify-content: center; }
   .hero-trust { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; font-size: var(--text-caption); }
