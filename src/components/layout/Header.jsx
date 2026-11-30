@@ -146,8 +146,8 @@ export default function Header() {
   return (
     <header className={`header ${headerHidden ? 'header-hidden' : ''}`} ref={headerRef}>
       <div className="container nav">
-        <a className="brand" href="#" aria-label="YES-SIR home" onClick={(event) => handleAnchor(event, '#')}>
-          <span className="brand-mark">Y</span>
+        <a className="brand" href="#" aria-label="YES-SIR" onClick={(event) => handleAnchor(event, '#')}>
+          <span className="brand-mark" aria-hidden="true">Y</span>
           <span>YES-SIR</span>
         </a>
         <nav className="desktop-nav" aria-label="Primary navigation">

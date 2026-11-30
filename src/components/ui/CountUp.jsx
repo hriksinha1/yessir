@@ -35,7 +35,7 @@ export default function CountUp({ to, format = 'number', suffix = '' }) {
   }, { scope: ref, dependencies: [reducedMotion, to, finalText] })
 
   return (
-    <span ref={ref} className="count-up" aria-label={finalText}>
+    <span ref={ref} className="count-up" role="text" aria-label={finalText}>
       <span className="count-up-reserve" aria-hidden="true">{finalText}</span>
       <span className="count-up-value" aria-hidden="true">{display}</span>
     </span>

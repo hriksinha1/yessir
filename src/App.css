@@ -400,6 +400,7 @@
 }
 .experience-card picture img {
   transition: transform 600ms var(--ease-out-expo);
+  height: 260px;
 }
 .experience-card:hover picture img { transform: scale(1.05); }
 .experience-card:nth-child(1) > img { object-position: 50% 44%; }
@@ -921,6 +922,7 @@
   .experience-grid, .booking-grid, .option-grid, .review-grid { grid-template-columns: 1fr; }
   .experience-card:last-child { grid-column: auto; }
   .experience-card > img { height: 250px; }
+  .experience-card picture img { height: 246.7px; }
   .booking-card { min-height: 190px; }
   .booking-card h3 { margin-top: 38px; }
   .place-options, .therapists, .standards, .final-cta { padding: 72px 0; }
