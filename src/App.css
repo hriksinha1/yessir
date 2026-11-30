@@ -179,6 +179,7 @@
   .city-selector { grid-template-columns: repeat(3, 1fr); }
   .footer-grid { grid-template-columns: 1.5fr repeat(3, 1fr); }
   .footer-grid > div:last-child { display: none; }
+  .standards-grid { grid-template-columns: minmax(0, 38%) minmax(0, 62%); gap: 24px; }
 }
 @media (max-width: 820px) {
   .container { width: calc(100% - 56px); }
