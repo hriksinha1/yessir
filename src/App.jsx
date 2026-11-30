@@ -116,10 +116,6 @@ function Header() {
   )
 }
 
-function StoreBadges({ compact = false }) {
-  return null
-}
-
 function Hero() {
   return (
     <section className="hero">

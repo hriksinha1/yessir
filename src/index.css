@@ -1,27 +1,31 @@
 :root {
   font-family: 'Poppins', sans-serif;
-  color: #101110;
-  background: #ffffff;
+  color: #f5f5f5;
+  background: #0b0b0b;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --green: #00a858;
-  --green-dark: #087a46;
-  --mint: #d0e8d8;
-  --mint-light: #e4f5eb;
-  --ink: #101110;
-  --muted: #747b77;
-  --line: #e9eeeb;
-  --soft: #f8f9fa;
+  --color-primary: #f2c230;
+  --color-primary-hover: #d9a514;
+  --color-primary-muted: #8b6a15;
+  --color-background: #0b0b0b;
+  --color-background-secondary: #141414;
+  --color-surface: #1c1c1c;
+  --color-surface-hover: #24211a;
+  --color-text: #f5f5f5;
+  --color-text-secondary: #a3a3a3;
+  --color-text-muted: #777777;
+  --color-border: #292929;
+  --color-border-hover: #6c5419;
+  --color-footer: #080808;
 }
-
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; }
+html { scroll-behavior: smooth; background: #0b0b0b; }
+body { margin: 0; min-width: 320px; background: #0b0b0b; }
 button, a { font: inherit; }
 a { color: inherit; text-decoration: none; }
 button { border: 0; }
 img { display: block; max-width: 100%; }
 h1, h2, h3 { font-family: 'Lexend', sans-serif; }
-::selection { background: #b9e7cc; color: #101110; }
-:focus-visible { outline: 3px solid #00a858; outline-offset: 3px; }
+::selection { background: #f2c230; color: #0b0b0b; }
+:focus-visible { outline: 3px solid #f2c230; outline-offset: 3px; }
