@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "qa:shots": "node scripts/qa-screenshots.mjs",
     "qa:shots:motion": "node scripts/qa-screenshots.mjs --motion",
-    "qa:diff": "node scripts/qa-diff.mjs"
+    "qa:diff": "node scripts/qa-diff.mjs",
+    "optimize:images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

@@ -29,7 +29,7 @@ function Hero() {
           </div>
         </div>
         <div className="hero-media">
-          <Picture src="/assets/massage/massage-06.png" alt="Male therapist providing a professional massage session in a private setting" width={1152} height={768} priority />
+          <Picture src="/assets/massage/massage-06.png" alt="Male therapist providing a professional massage session in a private setting" width={1152} height={768} priority sizes="(max-width: 600px) 100vw, 48vw" />
           <div className="hero-badge"><span>300+</span><small>Verified profiles</small></div>
         </div>
       </div>
@@ -63,7 +63,7 @@ function MassageServices() {
         <div className="experience-grid">
           {experiences.map((item) => (
             <article className="experience-card" key={item.title}>
-              <Picture src={`/assets/massage/${item.image}`} alt={`${item.title} with a professional male therapist`} width={item.width} height={item.height} />
+              <Picture src={`/assets/massage/${item.image}`} alt={`${item.title} with a professional male therapist`} width={item.width} height={item.height} sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 820px) 50vw, 33vw" />
               <div className="experience-copy"><h3>{item.title}</h3><p>{item.text}</p><a href={APP_LINK} target="_blank" rel="noreferrer">Check availability <ArrowRight size={15} /></a></div>
             </article>
           ))}
@@ -99,11 +99,11 @@ function ExperienceOptions() {
       <div className="container">
         <div className="option-grid">
           <article className="option-card">
-            <Picture src="/assets/massage/massage-07.png" alt="Professional massage session in a private indoor setting" width={1152} height={768} />
+            <Picture src="/assets/massage/massage-07.png" alt="Professional massage session in a private indoor setting" width={1152} height={768} sizes="(max-width: 600px) calc(100vw - 40px), 50vw" />
             <div className="option-copy"><House /><p>At your place</p><h3>Home or hotel,<br />without compromise.</h3><a href={APP_LINK} target="_blank" rel="noreferrer">Check your address <ArrowRight size={15} /></a></div>
           </article>
           <article className="option-card">
-            <Picture src="/assets/massage/massage-10.png" alt="Private wellness setting prepared for a massage session" width={1152} height={768} />
+            <Picture src="/assets/massage/massage-10.png" alt="Private wellness setting prepared for a massage session" width={1152} height={768} sizes="(max-width: 600px) calc(100vw - 40px), 50vw" />
             <div className="option-copy"><Building2 /><p>YesRoom</p><h3>A private suite<br />in selected cities.</h3><a href="https://yes-sir.in/" target="_blank" rel="noreferrer">Explore availability <ArrowRight size={15} /></a></div>
           </article>
         </div>
@@ -117,7 +117,7 @@ function TherapistShowcase() {
     <section className="therapists">
       <div className="container therapist-grid">
         <div className="therapist-image">
-          <Picture src="/assets/massage/massage-02.png" alt="Hands providing a professional back massage" width={687} height={1031} />
+          <Picture src="/assets/massage/massage-02.png" alt="Hands providing a professional back massage" width={687} height={1031} sizes="(max-width: 600px) calc(100vw - 40px), 52vw" />
           <div className="profile-note"><UserRoundCheck /><span><strong>300+</strong> verified profiles</span></div>
         </div>
         <div className="therapist-copy">
@@ -201,7 +201,7 @@ function FinalCTA() {
   return (
     <section className="final-cta">
       <div className="container final-grid">
-        <Picture src="/assets/massage/massage-10.png" alt="Private professional massage experience" width={1152} height={768} />
+        <Picture src="/assets/massage/massage-08.png" alt="A smiling client relaxing during a professional massage session" width={644} height={408} sizes="(max-width: 600px) calc(100vw - 40px), 48vw" />
         <div className="final-copy"><p className="eyebrow">Your next reset</p><h2>Choose your therapist.<br />Set your time. Relax.</h2><p>Select a location, browse verified male therapists and schedule a private session between 8 AM and 11 PM.</p><div className="final-actions"><a className="primary-button" href={APP_LINK} target="_blank" rel="noreferrer">Book a massage <ArrowRight size={16} /></a><a className="whatsapp-button" href={WHATSAPP_LINK} target="_blank" rel="noreferrer"><MessageCircle />Chat on WhatsApp</a></div></div>
       </div>
     </section>
