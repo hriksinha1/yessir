@@ -42,7 +42,14 @@ export default function SmoothScroll({ children }) {
 
     Promise.resolve(document.fonts?.ready).then(() => ScrollTrigger.refresh())
     const handleLoad = () => ScrollTrigger.refresh()
+    let resizeTimer
+    const handleResize = () => {
+      window.clearTimeout(resizeTimer)
+      resizeTimer = window.setTimeout(() => ScrollTrigger.refresh(), 200)
+    }
     window.addEventListener('load', handleLoad)
+    window.addEventListener('resize', handleResize)
+    window.addEventListener('orientationchange', handleResize)
     document.documentElement.dataset.motionReady = 'true'
 
     return () => {
@@ -53,6 +60,9 @@ export default function SmoothScroll({ children }) {
       lenis.destroy()
       useMotionStore.getState().setLenis(null)
       window.removeEventListener('load', handleLoad)
+      window.removeEventListener('resize', handleResize)
+      window.removeEventListener('orientationchange', handleResize)
+      window.clearTimeout(resizeTimer)
       delete document.documentElement.dataset.motionReady
     }
   }, [reducedMotion])

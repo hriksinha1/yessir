@@ -11,6 +11,12 @@ export default function useReducedMotion() {
       useMotionStore.getState().setReducedMotion(media.matches)
       document.documentElement.classList.toggle('motion-ok', !media.matches)
       document.documentElement.classList.toggle('motion-failed', false)
+      if (media.matches) {
+        useMotionStore.getState().lenis?.stop()
+        window.scrollTo({ top: window.scrollY, behavior: 'auto' })
+      } else {
+        useMotionStore.getState().lenis?.start()
+      }
     }
     update()
     media.addEventListener('change', update)
