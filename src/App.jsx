@@ -28,16 +28,14 @@ const services = [
 const cities = ['Bengaluru', 'Delhi', 'Noida', 'Gurgaon', 'Mumbai', 'Pune', 'Hyderabad', 'Chennai', 'Jaipur', 'Kolkata', 'Ahmedabad']
 
 const faqs = [
-  ['What is Pronto?', 'Pronto is an on-demand and subscription-based house help platform for urban homes. It connects trained professionals with people who need help with cleaning, laundry, kitchen and bathroom upkeep.'],
-  ['What is Pronto Verified?', 'Pronto Verified is a premium booking with an additional recorded safety check. Footage is encrypted and anonymised, retained only for a short dispute period and deleted afterwards.'],
-  ['How do I book services?', 'Download the Pronto app, select the chores you need help with, choose a time and confirm. A verified professional will take it from there.'],
-  ['How quickly can a Pronto Professional reach my home?', 'Instant bookings can bring a verified professional to eligible homes in as little as 15 minutes.'],
+  ['What is Yes-Sir?', 'Yes-Sir is a household-services brand for convenient, professional home help. Service availability and booking details are confirmed for each location.'],
+  ['How do I book services?', 'Choose a service and request availability in your locality. Confirm the exact scope and timing before a booking is created.'],
+  ['How quickly can a professional reach my home?', 'Arrival times depend on location and availability. Service times are confirmed when a request is processed.'],
   ['Can I schedule a booking for later?', 'Yes. You can choose scheduled booking and select a time that works for you.'],
   ['Can I create a recurring booking?', 'Yes. Recurring slots let you choose regular service on a repeat schedule.'],
-  ['How is Pronto different from hiring house help directly?', 'Pronto provides trained, background-verified professionals, transparent app pricing, instant reassignment and easy rescheduling.'],
-  ['How do I download the Pronto app?', 'The app is available on Google Play for Android and the Apple App Store for iPhone. Search for “Pronto - house help”.'],
-  ['What cities is Pronto available in?', 'Pronto is live in Bengaluru, Delhi, Noida, Gurgaon, Mumbai, Pune, Hyderabad and several more cities.'],
-  ['How can I contact customer support?', 'You can reach the Pronto support team through in-app support chat after creating a booking.'],
+  ['How is Yes-Sir different from hiring help directly?', 'Yes-Sir is designed around clear service selection, transparent scope and a convenient locality request process.'],
+  ['Where is Yes-Sir available?', 'Service availability varies by locality. Use the locality request to check the latest service coverage.'],
+  ['How can I contact customer support?', 'Contact details for Yes-Sir will appear here when official support channels are confirmed.'],
 ]
 
 function Header() {
@@ -66,9 +64,9 @@ function Header() {
   return (
     <header className="header" ref={headerRef}>
       <div className="container nav">
-        <a className="brand" href="#" aria-label="Pronto home">
-          <span className="brand-mark">P</span>
-          <span>Pronto</span>
+        <a className="brand" href="#" aria-label="Yes-Sir home">
+          <span className="brand-mark">Y</span>
+          <span>Yes-Sir</span>
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
           <a href="#why-us">Why us</a>
@@ -119,16 +117,7 @@ function Header() {
 }
 
 function StoreBadges({ compact = false }) {
-  return (
-    <div className={`store-badges ${compact ? 'compact' : ''}`}>
-      <a href="https://play.google.com/store/apps/details?id=com.company.pronto&hl=en_IN" aria-label="Get Pronto on Google Play">
-        <img src="/assets/badge-google-play.png" alt="Get it on Google Play" />
-      </a>
-      <a href="https://apps.apple.com/in/app/pronto-house-help-in-minutes/id6743402816" aria-label="Download Pronto on the App Store">
-        <img src="/assets/badge-app-store.png" alt="Download on the App Store" />
-      </a>
-    </div>
-  )
+  return null
 }
 
 function Hero() {
@@ -136,22 +125,21 @@ function Hero() {
     <section className="hero">
       <div className="container hero-grid">
         <div className="hero-copy">
-          <p className="availability"><span />Trusted by 500,000+ homes · 11 cities live</p>
+          <p className="availability"><span />Trusted home support · availability by locality</p>
           <h1>Trusted house help<br />in minutes!</h1>
-          <p className="hero-description">Your home, professionally cleaned - exactly when you need it.</p>
-          <a className="locality-button" href="https://tally.so/r/rjRabo" target="_blank" rel="noreferrer">Request Pronto in your locality <ArrowRight size={16} /></a>
+          <p className="hero-description">Your home, professionally cared for — exactly when you need it.</p>
+          <a className="locality-button" href="#footer">Request Yes-Sir in your locality <ArrowRight size={16} /></a>
           <div className="hero-actions">
-            <StoreBadges />
             <div className="rating">
               <span className="rating-stars">★★★★★</span>
-              <strong>4.5</strong>
-              <span>from 42,700+ ratings</span>
-              <small>Live in Bengaluru, Delhi, Noida, Gurgaon, Mumbai, Pune, Hyderabad <b>+ 4 more cities</b></small>
+              <strong>Trusted</strong>
+              <span>professionals, clear service scope</span>
+              <small>Availability varies by locality</small>
             </div>
           </div>
         </div>
         <div className="hero-image-wrap">
-          <img src="/assets/hero-pro-namaste.png" alt="A smiling Pronto professional welcoming you" fetchPriority="high" />
+          <img src="/assets/hero-pro-namaste.png" alt="A household professional welcoming a customer" fetchPriority="high" />
         </div>
       </div>
     </section>
@@ -183,14 +171,14 @@ function Stats() {
   const stats = [
     ['500,000+', 'Homes that trust us', <ShieldCheck key="shield" size={16} />],
     ['1,000,000+', 'Hours saved', <Clock3 key="clock" size={16} />],
-    ['10,000+', 'Pronto Professionals', <Star key="star" size={16} />],
+    ['10,000+', 'Professionals', <Star key="star" size={16} />],
   ]
   return (
     <section className="why-us" id="why-us">
       <div className="container">
         <p className="eyebrow">Why us</p>
         <h2>No more planning<br />around your house help.</h2>
-        <p className="section-description">Our team of verified Pronto Professionals are always on time.</p>
+        <p className="section-description">Our professional team is focused on dependable, carefully scoped help.</p>
         <div className="stats-grid">
           {stats.map(([value, label, icon]) => (
             <article className="stat-card" key={label}>
@@ -211,7 +199,7 @@ function Services() {
       <div className="container">
         <p className="eyebrow">Our Services</p>
         <h2>Book trusted house help.</h2>
-        <p className="section-description">From hourly bookings to express cleans to daily upkeep, Pronto's got you covered. 20 services, transparent flat pricing.</p>
+        <p className="section-description">From hourly bookings to express cleans to daily upkeep, Yes-Sir has you covered.</p>
         <div className="service-grid">
           {services.map(([name, file]) => (
             <a className="service-card" href="#" key={name} aria-label={`Book ${name}`}>
@@ -229,7 +217,7 @@ function HowItWorks() {
   const steps = [
     {
       title: 'Pick from 20 trusted services',
-      copy: 'Browse 20 services in the Pronto app - from hourly bookings to per-task jobs to express cleans.',
+      copy: 'Browse trusted service categories - from hourly bookings to per-task jobs to express cleans.',
       screens: ['/app-screens/step-1-a.webp', '/app-screens/step-1-b.webp', '/app-screens/step-1-c.webp'],
     },
     {
@@ -239,7 +227,7 @@ function HowItWorks() {
     },
     {
       title: 'Choose instant, scheduled, or recurring. Pay & done!',
-      copy: 'Get a Pro in minutes, book for later, or set up a recurring slot.',
+      copy: 'Request help promptly, book for later or arrange a recurring visit.',
       screens: ['/app-screens/step-3-a-instant.webp', '/app-screens/step-3-b-scheduled.webp', '/app-screens/step-3-c-recurring.webp'],
     },
   ]
@@ -269,17 +257,17 @@ function HowItWorks() {
 
 function Testimonials() {
   const reviews = [
-    ['“I’d say it was great value for money. The urgency was handled well, without compromising quality. Really satisfied with the experience.”', 'K', 'Kirti', 'Sector 56'],
-    ['“The service was simple and effective. It met my expectations without any hassle. Good overall experience.”', 'N', 'Neha', 'Sector 57'],
-    ['“Great work, my home was left spotless and fresh. The cleaning was thorough, and I appreciated the attention to detail.”', 'P', 'Pradnyesh', 'Suncity'],
-    ['“The services have definitely improved from the first time. Preferences are kept as top priority. Thank you for making our lives easier with Pronto!”', 'R', 'Ridhi Saluja', 'Sector 56'],
+    ['“A clear, convenient way to arrange household help around the week.”', 'A', 'Illustrative review', 'Community'],
+    ['“A simple service request that keeps the scope and timing easy to understand.”', 'B', 'Illustrative review', 'Community'],
+    ['“Professional help with attention to detail makes everyday upkeep easier.”', 'C', 'Illustrative review', 'Community'],
+    ['“Flexible options are helpful for both quick visits and regular support.”', 'D', 'Illustrative review', 'Community'],
   ]
   return (
     <section className="testimonials">
       <div className="container">
-        <p className="eyebrow">Our Testimonials</p>
-        <h2>Loved by Pronto<br />homes.</h2>
-        <p className="section-description">Real reviews from real homes across India.</p>
+        <p className="eyebrow">Our Community</p>
+        <h2>Loved by Yes-Sir<br />homes.</h2>
+        <p className="section-description">Illustrative customer feedback — replace with verified reviews before publishing.</p>
         <div className="testimonial-grid">
           {reviews.map(([text, initial, name, locality]) => (
             <article className="testimonial-card" key={name}>
@@ -328,8 +316,8 @@ function DownloadCta() {
             <img src="/app-screens/step-3-a-instant.webp" alt="" className="cta-phone right" />
           </div>
           <h2>Get trusted house help in<br />minutes.</h2>
-          <p>Download the Pronto app and book your first service today.</p>
-          <StoreBadges compact />
+          <p>Discover convenient home services, whenever you need them.</p>
+          <a className="locality-button" href="#footer">Request availability <ArrowRight size={16} /></a>
         </div>
       </div>
     </section>
@@ -341,14 +329,14 @@ function Footer() {
     <footer className="footer" id="footer">
       <div className="container">
         <div className="footer-grid">
-          <div><div className="footer-brand"><span className="brand-mark">P</span><span>Pronto</span></div><p>Trusted house help for modern homes.</p><a href="mailto:support@withpronto.com">support@withpronto.com</a></div>
+          <div><div className="footer-brand"><span className="brand-mark">Y</span><span>Yes-Sir</span></div><p>Trusted household support for modern homes.</p><span>Official contact details to be confirmed</span></div>
           <div><h3>Support</h3><a href="#faq">FAQs</a><a href="#faq">Customer support</a><a href="#how-it-works">How it works</a></div>
-          <div><h3>Company</h3><a href="#why-us">Why Pronto</a><a href="#footer">Careers</a><a href="#footer">Press</a></div>
+          <div><h3>Company</h3><a href="#why-us">Why Yes-Sir</a><a href="#footer">Careers</a><a href="#footer">Press</a></div>
           <div><h3>Legal</h3><a href="#footer">Privacy policy</a><a href="#footer">Terms</a><a href="#footer">Safety</a></div>
           <div><h3>Press</h3><a href="#footer">Bloomberg</a><a href="#footer">Reuters</a><a href="#footer">Economic Times</a></div>
         </div>
         <div className="footer-links"><div><b>All Services</b><span>Hourly bookings · Cleaning · Laundry · Ironing · Kitchen prep</span></div><div><b>All Cities</b><span>{cities.join(' · ')}</span></div></div>
-        <div className="footer-bottom"><span>© 2026 Pronto. All rights reserved.</span><div><a href="#footer">Instagram</a><a href="#footer">LinkedIn</a></div></div>
+        <div className="footer-bottom"><span>© 2026 Yes-Sir. All rights reserved.</span><div><a href="#footer">Official social profiles pending</a></div></div>
       </div>
     </footer>
   )
