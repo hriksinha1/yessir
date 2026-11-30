@@ -1,30 +1,96 @@
 :root {
-  font-family: 'Poppins', sans-serif;
-  color: #f5f2ea;
-  background: #090909;
+  color-scheme: dark;
+
+  /* Brand */
+  --color-brand: #F2C230;
+  --color-brand-hover: #D9A514;
+  --color-brand-muted: #8B6A15;
+  --color-brand-subtle: #25231D;
+
+  /* Surfaces */
+  --color-bg: #090909;
+  --color-bg-subtle: #141414;
+  --color-surface: #1C1C1C;
+  --color-surface-raised: #202020;
+  --color-surface-hover: #25231D;
+  --color-footer: #070707;
+
+  /* Text */
+  --color-text-primary: #F5F2EA;
+  --color-text-secondary: #A6A29A;
+  --color-text-muted: #77736B;
+  --color-text-strong: #D8D4CA;
+  --color-text-on-brand: #090909;
+
+  /* Borders and focus */
+  --color-border: #302D25;
+  --color-border-strong: #6C5419;
+  --color-focus: #F2C230;
+
+  /* Feedback */
+  --color-success: #3FAE78;
+  --color-warning: #E6A23C;
+  --color-error: #E06B64;
+  --color-info: #78A9D6;
+
+  /* Overlays */
+  --overlay-soft: rgba(9, 9, 9, 0.18);
+  --overlay-medium: rgba(9, 9, 9, 0.42);
+  --overlay-strong: rgba(9, 9, 9, 0.72);
+
+  /* Typography families */
+  --font-display: "Lexend", "Arial", sans-serif;
+  --font-body: "Poppins", "Arial", sans-serif;
+
+  /* Type scale */
+  --text-display-xl: clamp(3rem, 5.2vw, 4.75rem);
+  --text-h1: clamp(2.625rem, 4.5vw, 4rem);
+  --text-h2: clamp(2.125rem, 3.8vw, 3.25rem);
+  --text-h3: clamp(1.375rem, 2.1vw, 1.75rem);
+  --text-h4: clamp(1.125rem, 1.6vw, 1.375rem);
+  --text-h5: 1rem;
+  --text-body-lg: 1.125rem;
+  --text-body: 1rem;
+  --text-body-sm: 0.875rem;
+  --text-label: 0.8125rem;
+  --text-control: 0.875rem;
+  --text-caption: 0.75rem;
+  --text-micro: 0.6875rem;
+
+  /* Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Line heights */
+  --leading-display: 0.98;
+  --leading-heading: 1.08;
+  --leading-subheading: 1.22;
+  --leading-body: 1.65;
+  --leading-compact: 1.4;
+
+  /* Tracking */
+  --tracking-display: -0.055em;
+  --tracking-heading: -0.04em;
+  --tracking-body: 0;
+  --tracking-eyebrow: 0.10em;
+
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  background: var(--color-bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --color-background: #090909;
-  --color-background-secondary: #141414;
-  --color-surface: #1c1c1c;
-  --color-surface-hover: #25231d;
-  --color-primary: #f2c230;
-  --color-primary-hover: #d9a514;
-  --color-primary-muted: #8b6a15;
-  --color-text: #f5f2ea;
-  --color-text-secondary: #a6a29a;
-  --color-text-muted: #77736b;
-  --color-border: #302d25;
-  --color-footer: #070707;
 }
+
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: #090909; }
-body { margin: 0; min-width: 320px; background: #090909; }
+html { scroll-behavior: smooth; background: var(--color-bg); }
+body { margin: 0; min-width: 320px; background: var(--color-bg); }
 button, a { font: inherit; }
 a { color: inherit; text-decoration: none; }
 button { border: 0; }
 img { display: block; max-width: 100%; }
-h1, h2, h3 { font-family: 'Lexend', sans-serif; }
-::selection { background: #f2c230; color: #090909; }
-:focus-visible { outline: 3px solid #f2c230; outline-offset: 3px; }
+
+::selection { background: var(--color-brand); color: var(--color-text-on-brand); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
