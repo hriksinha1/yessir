@@ -47,7 +47,10 @@ export default function Header() {
       return
     }
     useMotionStore.getState().lenis?.stop()
-    window.requestAnimationFrame(() => mobileNavRef.current?.querySelector('a')?.focus())
+    const focusFrame = window.requestAnimationFrame(() => {
+      window.setTimeout(() => mobileNavRef.current?.querySelector('a')?.focus(), 50)
+    })
+    return () => window.cancelAnimationFrame(focusFrame)
   }, [mobileOpen])
 
   useEffect(() => {

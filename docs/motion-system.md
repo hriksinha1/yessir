@@ -63,3 +63,18 @@ Fourteen reduced-motion baseline screenshots are stored in `qa/baseline/`.
 - Verified desktop and mobile renders at 1440×900 and 390×844.
 - Lighthouse Phase 3: Performance 100, Accessibility 100, Best Practices 96, SEO 92.
 - Lighthouse LCP 0.8s, CLS 0.041, TBT 0ms.
+
+## Phase 4
+
+- Made the header sticky and added a restrained scrolled translucent state.
+- Added scroll-down hiding and scroll-up reveal with focus/menu safeguards.
+- Added a 2px gold scroll-progress indicator.
+- Converted desktop dropdown markup to a mounted, animated panel with outside/Escape/focusout closing.
+- Added active-section gold navigation indicators.
+- Converted the mobile navigation to a full-height fixed drawer below the header.
+- Added Lenis stop/start while the mobile drawer is open.
+- Added mobile focus trapping, first-link focus and menu-button focus return on Escape.
+- Added first-load preloader behavior with session and hash guards, a 2.5-second failsafe and Lenis start/stop control.
+- Verified preloader replay: first load completes and later loads remain hidden.
+- Verified mobile drawer entry and Escape focus return.
+- Verified no console errors, horizontal overflow or broken images at 14 viewports.
